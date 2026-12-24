@@ -428,7 +428,7 @@ export function SynthwaveDrive() {
       autoDriveRef.current = next;
       if (next) {
         directionRef.current = 1;
-        speedRef.current = Math.max(30, speedRef.current);
+        speedRef.current = Math.max(18, speedRef.current);
       }
       return next;
     });
@@ -599,7 +599,7 @@ export function SynthwaveDrive() {
       // Handle speed adjustments (auto-drive cruise vs momentum deceleration)
       if (autoDriveRef.current) {
         directionRef.current = 1;
-        speedRef.current = speedRef.current + (30 - speedRef.current) * 0.05;
+        speedRef.current = speedRef.current + (18 - speedRef.current) * 0.05;
       } else {
         if (speedRef.current > 0.1) {
           speedRef.current = speedRef.current * 0.95;
@@ -806,18 +806,15 @@ export function SynthwaveDrive() {
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'flex-start',
-          gap: '6px',
+          gap: '5px',
           background: 'rgba(8, 2, 22, 0.78)',
           backdropFilter: 'blur(16px)',
           WebkitBackdropFilter: 'blur(16px)',
-          border: isCuratedFallback
-            ? '1.5px solid rgba(255, 0, 127, 0.65)'
-            : '1.5px solid rgba(0, 240, 255, 0.55)',
-          borderRadius: '12px',
-          padding: '0.65rem 1.25rem',
-          boxShadow: isCuratedFallback
-            ? '0 8px 28px rgba(0, 0, 0, 0.8), 0 0 24px rgba(255, 0, 127, 0.35), inset 0 0 14px rgba(255, 0, 127, 0.15)'
-            : '0 8px 28px rgba(0, 0, 0, 0.8), 0 0 24px rgba(0, 240, 255, 0.35), inset 0 0 14px rgba(255, 0, 127, 0.15)',
+          border: '1.5px solid rgba(0, 240, 255, 0.55)',
+          borderRadius: '10px',
+          padding: '0.5rem 1rem',
+          boxShadow:
+            '0 8px 28px rgba(0, 0, 0, 0.8), 0 0 24px rgba(0, 240, 255, 0.35), inset 0 0 14px rgba(255, 0, 127, 0.15)',
           cursor: 'pointer',
           transition: 'border-color 0.3s ease, box-shadow 0.3s ease',
           width: 'fit-content',
@@ -828,7 +825,7 @@ export function SynthwaveDrive() {
         <div
           style={{
             fontFamily: 'Syne, var(--font-display, "Space Grotesk"), sans-serif',
-            fontSize: '1.1rem',
+            fontSize: '0.92rem',
             fontWeight: 900,
             fontStyle: 'italic',
             letterSpacing: '0.04em',
@@ -855,93 +852,6 @@ export function SynthwaveDrive() {
             borderRadius: '1px',
           }}
         />
-
-        {/* Compact status pill directly underneath logo */}
-        {isCuratedFallback ? (
-          <div
-            id="superhighway-fallback-status"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '7px',
-              marginTop: '2px',
-              padding: '4px 9px',
-              background: 'linear-gradient(90deg, rgba(255, 0, 127, 0.22) 0%, rgba(157, 0, 255, 0.16) 100%)',
-              border: '1px solid rgba(255, 0, 127, 0.65)',
-              borderRadius: '6px',
-              boxShadow: '0 0 12px rgba(255, 0, 127, 0.25), inset 0 0 8px rgba(157, 0, 255, 0.1)',
-              boxSizing: 'border-box',
-            }}
-          >
-            <span
-              style={{
-                width: '7px',
-                height: '7px',
-                borderRadius: '50%',
-                background: '#FF007F',
-                boxShadow: '0 0 6px #FF007F, 0 0 12px #FF007F',
-                flexShrink: 0,
-                display: 'inline-block',
-              }}
-            />
-            <span
-              style={{
-                fontFamily: 'var(--font-mono, monospace)',
-                fontSize: '0.62rem',
-                fontWeight: 800,
-                letterSpacing: '0.06em',
-                color: '#FF007F',
-                textShadow: '0 0 6px rgba(255, 0, 127, 0.75)',
-                textTransform: 'uppercase',
-                lineHeight: 1.2,
-              }}
-            >
-              CURATED WIKI BACKUP • OFFLINE RESERVE
-            </span>
-          </div>
-        ) : (
-          <div
-            id="superhighway-live-status"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '7px',
-              marginTop: '2px',
-              padding: '4px 9px',
-              background: 'linear-gradient(90deg, rgba(0, 240, 255, 0.16) 0%, rgba(157, 0, 255, 0.12) 100%)',
-              border: '1px solid rgba(0, 240, 255, 0.55)',
-              borderRadius: '6px',
-              boxShadow: '0 0 12px rgba(0, 240, 255, 0.2), inset 0 0 8px rgba(0, 240, 255, 0.1)',
-              boxSizing: 'border-box',
-            }}
-          >
-            <span
-              style={{
-                width: '7px',
-                height: '7px',
-                borderRadius: '50%',
-                background: '#00F0FF',
-                boxShadow: '0 0 6px #00F0FF, 0 0 12px #00F0FF',
-                flexShrink: 0,
-                display: 'inline-block',
-              }}
-            />
-            <span
-              style={{
-                fontFamily: 'var(--font-mono, monospace)',
-                fontSize: '0.62rem',
-                fontWeight: 800,
-                letterSpacing: '0.06em',
-                color: '#00F0FF',
-                textShadow: '0 0 6px rgba(0, 240, 255, 0.75)',
-                textTransform: 'uppercase',
-                lineHeight: 1.2,
-              }}
-            >
-              LIVE WIKIPEDIA DATASTREAM
-            </span>
-          </div>
-        )}
       </div>
 
       {/* Top Center Rearview Mirror */}
