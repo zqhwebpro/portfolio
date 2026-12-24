@@ -4,113 +4,128 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zach Heindel | Technical Case Study: Animated Motion Landing Page</title>
+    <meta name="theme-color" content="#08080a" />
+    <title>Zach Heindel | Case Study: Motion Landing Page</title>
     <meta name="description"
-        content="Technical case study of Animated Motion Landing Page: CSS 3D matrix transforms, interactive mouse gravity physics, high-DPI canvas particles, and 60 FPS performance." />
+        content="Case study of Motion Landing Page: web technologies used and project summary covering CSS 3D matrix transforms, high-DPI canvas particles, and cursor vector physics." />
+    <meta name="author" content="Zach Heindel" />
     <link rel="canonical" href="https://zqhwebpro.github.io/portfolio/new_projects/animated_landing_page/case-study.html" />
+    <link rel="icon" href="../favicon.png" type="image/png" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph / Social SEO -->
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://zqhwebpro.github.io/portfolio/new_projects/animated_landing_page/case-study.html" />
-    <meta property="og:title" content="Technical Case Study: Animated Motion Landing Page | Zach Heindel" />
-    <meta property="og:description" content="Technical architecture analysis of CSS 3D transform matrices, high-DPI starfield physics, and hardware acceleration." />
+    <meta property="og:title" content="Zach Heindel | Case Study: Motion Landing Page" />
+    <meta property="og:description"
+        content="Web technologies used and project summary for Motion Landing Page: CSS 3D transforms, HTML5 Canvas starfields, and spring physics." />
 
-    <!-- AI SEO & Search Engine Structured Data -->
+    <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
-      "headline": "Animated Motion Landing Page: CSS 3D Transforms & Canvas Physics",
-      "description": "Comprehensive engineering case study analyzing hardware-accelerated CSS 3D perspective transforms, high-DPI procedural starfields, and physics-based cursor vector tracking.",
+      "headline": "Motion Landing Page: CSS 3D Transforms & Canvas Physics",
+      "description": "Case study detailing web technologies and project summary for Motion Landing Page.",
       "author": {
         "@type": "Person",
         "name": "Zach Heindel"
       },
-      "dependencies": "HTML5 Canvas, CSS3 3D Transforms, Vanilla JavaScript (ES6+)",
-      "proficiencyLevel": "Intermediate"
+      "dependencies": "Vanilla JavaScript (ES6+), HTML5 Canvas 2D, CSS 3D Transforms"
     }
     </script>
-    <link href="../../2026/media/zqh-portfolio.png" rel="icon" type="image/png">
 
-    <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="../case-study-branded.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="../case-study-branded.css" />
 </head>
 
 <body>
-
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="../index.html" class="nav-brand">
-                ZQH<span>.</span>WEBPRO
-            </a>
-            <div class="nav-links">
-                <a href="./index.html" class="nav-btn nav-btn-launch">
-                    <i class="fa-solid fa-play"></i> Launch
-                </a>
-                <a href="../index.html" class="nav-btn">
-                    <i class="fa-solid fa-arrow-left"></i> Interactive Projects
-                </a>
+    <div class="page-wrap">
+        <header class="site-header">
+            <div class="header-top">
+                <a href="../index.html" class="brand-logo">ZQH<span>.</span>WEBPRO</a>
+                <div class="header-actions">
+                    <a href="./index.html" class="launch-btn">
+                        <i class="fa-solid fa-play"></i> Explore Motion
+                    </a>
+                    <a href="../index.html" class="back-btn">
+                        <i class="fa-solid fa-arrow-left"></i> Interactive Projects
+                    </a>
+                </div>
             </div>
-        </div>
-    </header>
-
-    <main class="container blog-container">
-
-        <div class="case-hero">
-            <div class="accent-line">
-                <span class="section-label">CASE STUDY // SUMMARY OF LEARNINGS</span>
+            <div class="header-line"></div>
+            <div class="header-meta-row">
+                <div class="header-sub-title">
+                    <i class="fa-solid fa-compass-drafting"></i> Case Study // Motion Engineering &amp; 3D CSS
+                </div>
+                <div class="header-tech-badge">
+                    Zach Heindel &bull; Interactive Engineering
+                </div>
             </div>
-            <div class="post-meta-row">
-                <span class="author">Zach Heindel</span>
-                <span class="meta-sep">•</span>
-                <span class="meta-topic">CSS 3D Matrix Transforms &amp; High-DPI Canvas Motion</span>
-                <span class="meta-sep">•</span>
-                <span class="meta-time">3 Min Read</span>
-            </div>
-            <h1 class="hero-title">
-                Motion Landing Page: <span class="highlight">3D Matrix Showcase</span>
-            </h1>
-            <p class="hero-subtitle">
-                Hardware-accelerated CSS 3D perspective cards, interactive cursor vector fields, particle starfields, and fluid spring physics built without external libraries.
-            </p>
-            <div class="badge-row">
-                <span class="tag amber"><i class="fa-solid fa-code"></i> Vanilla JS</span>
-                <span class="tag"><i class="fa-solid fa-cubes"></i> CSS 3D Transforms</span>
-                <span class="tag"><i class="fa-solid fa-palette"></i> HTML5 Canvas 2D</span>
-                <span class="tag"><i class="fa-solid fa-microchip"></i> Hardware Acceleration</span>
-                <span class="tag"><i class="fa-solid fa-arrows-to-dot"></i> Vector Math</span>
-            </div>
-        </div>
+        </header>
 
-        <!-- SECTION: WHAT WAS LEARNED -->
-        <section class="section-block">
-            <div class="summary-label-row">
-                <span class="section-label">KEY TAKEAWAYS // ENGINEERING SUMMARY</span>
-            </div>
-
-            <div class="learnings-summary-box">
-                <p>
-                    Creating this motion showcase emphasized how hardware-accelerated CSS 3D transforms, perspective planes, and pointer tracking can produce deeply tactile interfaces with minimal runtime overhead. Orchestrating stagger delays and dynamic lighting reflections across glassmorphic layers created an illusion of physical depth while preserving silky 60 FPS interaction. Calibrating easing curves and velocity damping proved essential for making interactive spring physics feel weighted and premium rather than abrupt or floaty. In the end, the project showcased how modern browser rendering engines can achieve native-app visual polish entirely through standards-compliant CSS and vanilla JavaScript.
+        <main>
+            <section class="cs-hero">
+                <h1 class="cs-title">Motion Landing Page: <span>3D Matrix Showcase</span></h1>
+                <p class="cs-subtitle">
+                    Hardware-accelerated CSS 3D perspective cards, interactive pointer gravity fields, and a high-DPI procedural starfield built with zero external libraries.
                 </p>
-            </div>
-            <div class="summary-action-area">
-                <a href="./index.html" class="btn-launch-project">
-                    <i class="fa-solid fa-play"></i> Launch Motion Showcase <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-        </section>
+            </section>
 
-    </main>
+            <section class="cs-grid">
+                <article class="cs-card">
+                    <div class="pcard-category">
+                        <i class="fa-solid fa-microchip"></i> Web Technologies Used
+                    </div>
+                    <h2 class="cs-card-title">Core Tech Stack</h2>
+                    <div class="pcard-tags">
+                        <span class="tag">Vanilla JS</span>
+                        <span class="tag">HTML5 Canvas 2D</span>
+                        <span class="tag">CSS 3D Transforms</span>
+                        <span class="tag">Hardware Acceleration</span>
+                        <span class="tag">Vector Math</span>
+                    </div>
+                    <ul class="cs-tech-list">
+                        <li><span><strong>CSS 3D Matrix Transforms:</strong> Drives real-time perspective card tilting, layered depth planes, and glassmorphic highlights on the GPU.</span></li>
+                        <li><span><strong>HTML5 Canvas 2D:</strong> Renders a high-DPI procedural starfield that responds dynamically to cursor proximity and velocity.</span></li>
+                        <li><span><strong>Vanilla JavaScript (ES6+):</strong> Orchestrates pointer vector tracking, spring easing curves, and velocity damping with zero runtime dependencies.</span></li>
+                        <li><span><strong>Staggered CSS Animations:</strong> Coordinates entrance choreography and micro-interactions while preserving smooth 60 FPS performance.</span></li>
+                    </ul>
+                </article>
+
+                <article class="cs-card">
+                    <div class="pcard-category">
+                        <i class="fa-solid fa-align-left"></i> Project Summary
+                    </div>
+                    <h2 class="cs-card-title">Overview &amp; Architecture</h2>
+                    <div class="cs-summary-body">
+                        <p>
+                            Motion Landing Page explores how standards-compliant CSS 3D transforms and pointer-driven canvas physics can create deeply tactile, interactive hero layouts without importing heavy animation frameworks. Glassmorphic card surfaces tilt and shift lighting angles dynamically as the cursor moves across the viewport.
+                        </p>
+                        <p>
+                            Carefully tuned easing curves, velocity damping, and staggered reveal timings make every spring interaction feel weighted and responsive. Running entirely on native browser rendering primitives keeps initial load times minimal while maintaining crisp 60 FPS motion.
+                        </p>
+                    </div>
+                    <div class="pcard-footer">
+                        <a href="./index.html" class="cs-footer-launch">
+                            <span class="pcard-link-text"><i class="fa-solid fa-play"></i> Launch Motion Showcase</span>
+                            <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
 
     <!-- Fixed Bottom Interactive Projects Dock -->
     <nav class="fixed-bottom-dock" aria-label="Interactive Projects Navigation">
         <div class="dock-inner">
             <div class="dock-header-label">
-                <i class="fa-solid fa-shapes"></i> Projects
+                <i class="fa-solid fa-shapes"></i> <span>Projects</span>
             </div>
             <div class="dock-cards-scroll">
                 <a href="../synth-rider/case-study.html" class="dock-card">

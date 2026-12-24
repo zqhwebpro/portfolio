@@ -4,115 +4,135 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zach Heindel | Case Study: .NET 9 C# Enterprise Architecture &amp; Toast POS Delivery Integration</title>
+    <meta name="theme-color" content="#08080a" />
+    <title>Zach Heindel | Case Study: Parma Sub &amp; Fry Co.</title>
     <meta name="description"
-        content="Technical case study of Parma Sub &amp; Fry Co: Decoupled .NET 9 C# Web API and Clean Architecture backend, integrated directly with Toast POS for high-volume delivery subs and loaded french fries." />
+        content="Case study of Parma Sub &amp; Fry Co.: web technologies used and project summary covering .NET 9 C# Clean Architecture, ASP.NET Core Web API, and Toast POS delivery integration." />
+    <meta name="author" content="Zach Heindel" />
     <link rel="canonical" href="https://zqhwebpro.github.io/portfolio/new_projects/net-c-delivery/case-study.html" />
+    <link rel="icon" href="../favicon.png" type="image/png" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph / Social SEO -->
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://zqhwebpro.github.io/portfolio/new_projects/net-c-delivery/case-study.html" />
-    <meta property="og:title" content="Case Study: .NET 9 C# Enterprise Architecture &amp; Toast POS Delivery | Zach Heindel" />
-    <meta property="og:description" content="Technical deep-dive into Parma Sub &amp; Fry Co: Decoupled ASP.NET Core 9 Web API and Clean Architecture with direct Toast POS delivery integration." />
+    <meta property="og:title" content="Zach Heindel | Case Study: Parma Sub &amp; Fry Co." />
+    <meta property="og:description"
+        content="Web technologies used and project summary for Parma Sub &amp; Fry Co.: decoupled .NET 9 C# Web API, Entity Framework Core, and Toast POS API v2 integration." />
 
-    <!-- AI SEO & Search Engine Structured Data -->
+    <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
-      "headline": "Enterprise ASP.NET Core 9 Clean Architecture & Toast POS Online Delivery Integration",
-      "description": "Comprehensive engineering case study analyzing Parma Sub & Fry Co: N-Tier .NET 9 C# solution, Toast POS Orders API v2, real-time KDS kitchen routing, and zero-commission delivery subs & french fries architecture.",
+      "headline": "Parma Sub & Fry Co.: ASP.NET Core 9 & Toast POS Delivery Integration",
+      "description": "Case study detailing web technologies and project summary for Parma Sub & Fry Co.",
       "author": {
         "@type": "Person",
         "name": "Zach Heindel"
       },
-      "dependencies": "ASP.NET Core 9 Web API, C# 13 Clean Architecture, Toast POS API v2",
-      "proficiencyLevel": "Advanced"
+      "dependencies": "ASP.NET Core 9 Web API, C# 13, Entity Framework Core, Toast POS API v2, SQLite"
     }
     </script>
-    <link href="../../2026/media/zqh-portfolio.png" rel="icon" type="image/png">
 
-    <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="../case-study-branded.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="../case-study-branded.css" />
 </head>
 
 <body>
-
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="../index.html" class="nav-brand">
-                ZQH<span>.</span>WEBPRO
-            </a>
-            <div class="nav-links">
-                <a href="./index.html" class="nav-btn nav-btn-launch">
-                    <i class="fa-solid fa-play"></i> Launch
-                </a>
-                <a href="../index.html" class="nav-btn">
-                    <i class="fa-solid fa-arrow-left"></i> Interactive Projects
-                </a>
+    <div class="page-wrap">
+        <header class="site-header">
+            <div class="header-top">
+                <a href="../index.html" class="brand-logo">ZQH<span>.</span>WEBPRO</a>
+                <div class="header-actions">
+                    <a href="./index.html" class="launch-btn">
+                        <i class="fa-solid fa-play"></i> Launch App
+                    </a>
+                    <a href="../index.html" class="back-btn">
+                        <i class="fa-solid fa-arrow-left"></i> Interactive Projects
+                    </a>
+                </div>
             </div>
-        </div>
-    </header>
-
-    <main class="container blog-container">
-
-        <div class="case-hero">
-            <div class="accent-line">
-                <span class="section-label">CASE STUDY // SUMMARY OF LEARNINGS</span>
+            <div class="header-line"></div>
+            <div class="header-meta-row">
+                <div class="header-sub-title">
+                    <i class="fa-solid fa-server"></i> Case Study // .NET 9 &amp; Toast POS API
+                </div>
+                <div class="header-tech-badge">
+                    Zach Heindel &bull; Interactive Engineering
+                </div>
             </div>
-            <div class="post-meta-row">
-                <span class="author">Zach Heindel</span>
-                <span class="meta-sep">•</span>
-                <span class="meta-topic">.NET 9 C# / ASP.NET Core Web API / Toast POS API v2</span>
-                <span class="meta-sep">•</span>
-                <span class="meta-time">3 Min Read</span>
-            </div>
-            <h1 class="hero-title">
-                Parma Sub &amp; Fry Co: <span class="highlight">ASP.NET Core 9 &amp; Toast POS Delivery</span>
-            </h1>
-            <p class="hero-subtitle">
-                An authentic Central Pennsylvania pizzeria &amp; grill platform modeled directly after Parma Pizza &amp; Grill, engineered with a decoupled .NET 9 C# Clean Architecture, community events calendar API, and direct Toast POS delivery integration.
-            </p>
-            <div class="badge-row">
-                <span class="tag amber"><i class="fa-brands fa-microsoft"></i> .NET 9 C# Solution</span>
-                <span class="tag"><i class="fa-solid fa-server"></i> ASP.NET Core Web API</span>
-                <span class="tag"><i class="fa-solid fa-calendar-days"></i> Community Event Engine</span>
-                <span class="tag"><i class="fa-solid fa-bolt"></i> Toast POS API v2</span>
-                <span class="tag"><i class="fa-solid fa-layer-group"></i> Clean Architecture</span>
-            </div>
-        </div>
+        </header>
 
-        <!-- SECTION: WHAT WAS LEARNED -->
-        <section class="section-block">
-            <div class="summary-label-row">
-                <span class="section-label">KEY TAKEAWAYS // ENGINEERING SUMMARY</span>
-            </div>
-
-            <div class="learnings-summary-box">
-                <p>
-                    Engineering the Parma Sub &amp; Fry Co platform demonstrated how Clean Architecture and decoupled ASP.NET Core 9 Web APIs can seamlessly bridge enterprise restaurant POS systems with custom customer-facing digital storefronts. Implementing direct Toast POS API v2 webhook listeners and order ingestion pipelines eliminated third-party commission overhead while routing orders to live Kitchen Display Systems with zero perceptible latency. Modeling relational entities with Entity Framework Core and SQLite in-memory development databases provided deterministic testing grounds for menu modifiers, tax calculation matrices, and localized delivery geofencing. The project confirmed that modern C# and ASP.NET Core provide enterprise-grade reliability, type safety, and scalability for mission-critical e-commerce operations.
+        <main>
+            <section class="cs-hero">
+                <h1 class="cs-title">Parma Sub &amp; Fry Co.: <span>ASP.NET Core 9 &amp; Toast POS Delivery</span></h1>
+                <p class="cs-subtitle">
+                    A restaurant ordering and community platform engineered with decoupled .NET 9 C# Clean Architecture and direct Toast POS API v2 delivery routing.
                 </p>
-            </div>
-            <div class="summary-action-area">
-                <a href="./index.html" class="btn-launch-project">
-                    <i class="fa-solid fa-play"></i> Launch Parma Sub &amp; Fry Co. <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-        </section>
+            </section>
 
-    </main>
+            <section class="cs-grid">
+                <article class="cs-card">
+                    <div class="pcard-category">
+                        <i class="fa-solid fa-microchip"></i> Web Technologies Used
+                    </div>
+                    <h2 class="cs-card-title">Core Tech Stack</h2>
+                    <div class="pcard-tags">
+                        <span class="tag">.NET 9 / C# 13</span>
+                        <span class="tag">ASP.NET Core Web API</span>
+                        <span class="tag">Clean Architecture</span>
+                        <span class="tag">Entity Framework Core</span>
+                        <span class="tag">Toast POS API v2</span>
+                        <span class="tag">SQLite / REST</span>
+                    </div>
+                    <ul class="cs-tech-list">
+                        <li><span><strong>ASP.NET Core 9 &amp; C# 13:</strong> Separates domain core, infrastructure, and Web API layers using Clean Architecture principles.</span></li>
+                        <li><span><strong>Toast POS API v2 &amp; Webhooks:</strong> Routes custom storefront orders directly to Kitchen Display Systems with zero third-party commission fees.</span></li>
+                        <li><span><strong>Entity Framework Core &amp; SQLite:</strong> Models menu modifiers, tax matrices, delivery geofencing, and local event calendars cleanly.</span></li>
+                        <li><span><strong>Frontend Storefront (HTML/CSS/JS):</strong> Connects the responsive restaurant ordering interface directly to backend REST endpoints.</span></li>
+                    </ul>
+                </article>
+
+                <article class="cs-card">
+                    <div class="pcard-category">
+                        <i class="fa-solid fa-align-left"></i> Project Summary
+                    </div>
+                    <h2 class="cs-card-title">Overview &amp; Architecture</h2>
+                    <div class="cs-summary-body">
+                        <p>
+                            Parma Sub &amp; Fry Co. demonstrates how decoupled ASP.NET Core 9 Web APIs can bridge enterprise restaurant POS hardware with a bespoke direct-to-customer digital storefront. Direct Toast POS API v2 order ingestion and webhook listeners eliminate marketplace commission overhead while routing tickets straight to kitchen displays.
+                        </p>
+                        <p>
+                            Modeling relational menu modifiers, pricing rules, and community events with Entity Framework Core and SQLite provides deterministic, type-safe testing and clean separation of concerns across the entire N-tier solution.
+                        </p>
+                    </div>
+                    <div class="pcard-footer">
+                        <a href="./index.html" class="cs-footer-launch">
+                            <span class="pcard-link-text"><i class="fa-solid fa-play"></i> Launch Parma Sub &amp; Fry Co.</span>
+                            <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
 
     <!-- Fixed Bottom Interactive Projects Dock -->
     <nav class="fixed-bottom-dock" aria-label="Interactive Projects Navigation">
         <div class="dock-inner">
             <div class="dock-header-label">
-                <i class="fa-solid fa-shapes"></i> Projects
+                <i class="fa-solid fa-shapes"></i> <span>Projects</span>
             </div>
             <div class="dock-cards-scroll">
+                <a href="../net-c-delivery/case-study.html" class="dock-card active-dock-card">
+                    <span class="dock-card-title"><i class="fa-solid fa-utensils"></i> Parma Delivery</span>
+                    <span class="dock-card-summary">.NET 9 &amp; Toast POS Platform</span>
+                </a>
                 <a href="../synth-rider/case-study.html" class="dock-card">
                     <span class="dock-card-title"><i class="fa-solid fa-gamepad"></i> Synth Rider</span>
                     <span class="dock-card-summary">3D Highway Cyberpunk Simulation</span>

@@ -4,113 +4,129 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zach Heindel | Case Study: Workout Mixer Audio Timer Engine</title>
+    <meta name="theme-color" content="#08080a" />
+    <title>Zach Heindel | Case Study: Workout Mixer</title>
     <meta name="description"
-        content="Technical case study of Workout Mixer: Precision delta-time interval scheduling, multi-oscillator Web Audio sound design, and localized fitness state persistence." />
+        content="Case study of Workout Mixer: web technologies used and project summary covering zero-drift delta timers, Web Audio synthesis, and LocalStorage persistence." />
+    <meta name="author" content="Zach Heindel" />
     <link rel="canonical" href="https://zqhwebpro.github.io/portfolio/new_projects/workout-mixer/case-study.html" />
+    <link rel="icon" href="../favicon.png" type="image/png" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph / Social SEO -->
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://zqhwebpro.github.io/portfolio/new_projects/workout-mixer/case-study.html" />
-    <meta property="og:title" content="Case Study: Workout Mixer Audio Engine | Zach Heindel" />
-    <meta property="og:description" content="Technical deep-dive into precision interval timing, Web Audio synthesis, and dynamic circuit configuration." />
+    <meta property="og:title" content="Zach Heindel | Case Study: Workout Mixer" />
+    <meta property="og:description"
+        content="Web technologies used and project summary for Workout Mixer: high-precision delta timers, procedural Web Audio synthesis, and adaptive circuit generation." />
 
-    <!-- AI SEO & Search Engine Structured Data -->
+    <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
       "headline": "Workout Mixer: Precision Delta-Time Scheduling & Web Audio Synthesis",
-      "description": "Comprehensive engineering case study analyzing precision interval timers, zero-drift performance.now() clocks, multi-oscillator Web Audio API acoustic synthesis, and responsive Tailwind workout generation.",
+      "description": "Case study detailing web technologies and project summary for Workout Mixer.",
       "author": {
         "@type": "Person",
         "name": "Zach Heindel"
       },
-      "dependencies": "JavaScript (ES6+), Web Audio API, Tailwind CSS, LocalStorage",
-      "proficiencyLevel": "Intermediate"
+      "dependencies": "JavaScript (ES6+), performance.now() Delta Timer, Web Audio API, LocalStorage, Tailwind CSS"
     }
     </script>
-    <link href="../../2026/media/zqh-portfolio.png" rel="icon" type="image/png">
 
-    <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="../case-study-branded.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="../case-study-branded.css" />
 </head>
 
 <body>
-
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="../index.html" class="nav-brand">
-                ZQH<span>.</span>WEBPRO
-            </a>
-            <div class="nav-links">
-                <a href="./index.html" class="nav-btn nav-btn-launch">
-                    <i class="fa-solid fa-play"></i> Launch
-                </a>
-                <a href="../index.html" class="nav-btn">
-                    <i class="fa-solid fa-arrow-left"></i> Interactive Projects
-                </a>
+    <div class="page-wrap">
+        <header class="site-header">
+            <div class="header-top">
+                <a href="../index.html" class="brand-logo">ZQH<span>.</span>WEBPRO</a>
+                <div class="header-actions">
+                    <a href="./index.html" class="launch-btn">
+                        <i class="fa-solid fa-play"></i> Launch Timer
+                    </a>
+                    <a href="../index.html" class="back-btn">
+                        <i class="fa-solid fa-arrow-left"></i> Interactive Projects
+                    </a>
+                </div>
             </div>
-        </div>
-    </header>
-
-    <main class="container blog-container">
-
-        <div class="case-hero">
-            <div class="accent-line">
-                <span class="section-label">CASE STUDY // SUMMARY OF LEARNINGS</span>
+            <div class="header-line"></div>
+            <div class="header-meta-row">
+                <div class="header-sub-title">
+                    <i class="fa-solid fa-stopwatch"></i> Case Study // Precision Timers &amp; Web Audio
+                </div>
+                <div class="header-tech-badge">
+                    Zach Heindel &bull; Interactive Engineering
+                </div>
             </div>
-            <div class="post-meta-row">
-                <span class="author">Zach Heindel</span>
-                <span class="meta-sep">•</span>
-                <span class="meta-topic">Precision Delta Timers &amp; Multi-Track Audio DSP</span>
-                <span class="meta-sep">•</span>
-                <span class="meta-time">3 Min Read</span>
-            </div>
-            <h1 class="hero-title">
-                Workout Mixer: <span class="highlight">Adaptive Audio Interval Timer</span>
-            </h1>
-            <p class="hero-subtitle">
-                Precision delta-time workout circuit generator with procedural Web Audio synthesis, interactive SVG beat visualizers, and zero-drift scheduling.
-            </p>
-            <div class="badge-row">
-                <span class="tag amber"><i class="fa-solid fa-code"></i> JavaScript (ES6+)</span>
-                <span class="tag"><i class="fa-solid fa-stopwatch"></i> Zero-Drift Timer</span>
-                <span class="tag"><i class="fa-solid fa-volume-high"></i> Web Audio API</span>
-                <span class="tag"><i class="fa-solid fa-heart-pulse"></i> Circuit Balancer</span>
-                <span class="tag"><i class="fa-solid fa-database"></i> LocalStorage Persistence</span>
-            </div>
-        </div>
+        </header>
 
-        <!-- SECTION: WHAT WAS LEARNED -->
-        <section class="section-block">
-            <div class="summary-label-row">
-                <span class="section-label">KEY TAKEAWAYS // ENGINEERING SUMMARY</span>
-            </div>
-
-            <div class="learnings-summary-box">
-                <p>
-                    Developing the Workout Mixer demonstrated how multi-track procedural audio scheduling in the Web Audio API can generate dynamic, tempo-synced soundscapes that adapt to interval training intensities. Designing reactive SVG beat meters and tempo controls required strict separation between UI rendering and the low-latency audio hardware clock to avoid timing drift. Implementing smooth gain node crossfades and stereo panners provided seamless transitions between high-energy circuits and ambient recovery phases without acoustic clipping. The project emphasized that procedural sound design combined with clear timer state machines can elevate fitness applications far beyond static recorded playlists.
+        <main>
+            <section class="cs-hero">
+                <h1 class="cs-title">Workout Mixer: <span>Adaptive Audio Interval Timer</span></h1>
+                <p class="cs-subtitle">
+                    A mobile-first fitness circuit generator pairing drift-free delta-time interval scheduling with tempo-synced Web Audio synthesis and SVG beat visualizers.
                 </p>
-            </div>
-            <div class="summary-action-area">
-                <a href="./index.html" class="btn-launch-project">
-                    <i class="fa-solid fa-play"></i> Launch Workout Mixer <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-        </section>
+            </section>
 
-    </main>
+            <section class="cs-grid">
+                <article class="cs-card">
+                    <div class="pcard-category">
+                        <i class="fa-solid fa-microchip"></i> Web Technologies Used
+                    </div>
+                    <h2 class="cs-card-title">Core Tech Stack</h2>
+                    <div class="pcard-tags">
+                        <span class="tag">JavaScript (ES6+)</span>
+                        <span class="tag">Precision Delta Timer</span>
+                        <span class="tag">Web Audio API</span>
+                        <span class="tag">HTML5 LocalStorage</span>
+                        <span class="tag">Tailwind CSS</span>
+                        <span class="tag">SVG Visualizers</span>
+                    </div>
+                    <ul class="cs-tech-list">
+                        <li><span><strong>High-Precision Delta Clocks:</strong> Uses <code>performance.now()</code> and hardware audio timing to eliminate interval drift over long sessions.</span></li>
+                        <li><span><strong>Web Audio API:</strong> Synthesizes multi-track tempo cues, smooth gain crossfades, and stereo-panned transitions without recorded audio files.</span></li>
+                        <li><span><strong>JavaScript (ES6+) &amp; LocalStorage:</strong> Procedurally balances workout circuits and persists user presets locally across browser sessions.</span></li>
+                        <li><span><strong>Tailwind CSS &amp; SVG:</strong> Delivers a responsive mobile-first interface with reactive beat meters and clear interval progress indicators.</span></li>
+                    </ul>
+                </article>
+
+                <article class="cs-card">
+                    <div class="pcard-category">
+                        <i class="fa-solid fa-align-left"></i> Project Summary
+                    </div>
+                    <h2 class="cs-card-title">Overview &amp; Architecture</h2>
+                    <div class="cs-summary-body">
+                        <p>
+                            Workout Mixer procedurally generates balanced training circuits and pairs each work and rest phase with live, tempo-synced Web Audio synthesis. Rather than relying on static playlists or drifting <code>setInterval</code> ticks, scheduling is anchored to high-precision browser clocks.
+                        </p>
+                        <p>
+                            Separating UI rendering from the low-latency audio clock keeps reactive SVG beat meters locked to the tempo while smooth gain crossfades transition cleanly between high-intensity intervals and recovery phases. LocalStorage persistence lets athletes save and reuse custom routines instantly on any device.
+                        </p>
+                    </div>
+                    <div class="pcard-footer">
+                        <a href="./index.html" class="cs-footer-launch">
+                            <span class="pcard-link-text"><i class="fa-solid fa-play"></i> Launch Workout Mixer</span>
+                            <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
 
     <!-- Fixed Bottom Interactive Projects Dock -->
     <nav class="fixed-bottom-dock" aria-label="Interactive Projects Navigation">
         <div class="dock-inner">
             <div class="dock-header-label">
-                <i class="fa-solid fa-shapes"></i> Projects
+                <i class="fa-solid fa-shapes"></i> <span>Projects</span>
             </div>
             <div class="dock-cards-scroll">
                 <a href="../synth-rider/case-study.html" class="dock-card">

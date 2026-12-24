@@ -4,113 +4,129 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zach Heindel | Case Study: React Pixel Pinball Engine</title>
+    <meta name="theme-color" content="#08080a" />
+    <title>Zach Heindel | Case Study: React Pixel Pinball</title>
     <meta name="description"
-        content="Technical case study of React Pixel Pinball: 2D physics integration, continuous collision detection, line-segment projection, and flipper torque." />
+        content="Case study of React Pixel Pinball: web technologies used and project summary covering custom 2D vector physics, continuous collision detection, and HTML5 Canvas." />
+    <meta name="author" content="Zach Heindel" />
     <link rel="canonical" href="https://zqhwebpro.github.io/portfolio/new_projects/pinball/case-study.html" />
+    <link rel="icon" href="../favicon.png" type="image/png" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph / Social SEO -->
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://zqhwebpro.github.io/portfolio/new_projects/pinball/case-study.html" />
-    <meta property="og:title" content="Case Study: React Pixel Pinball Engine | Zach Heindel" />
-    <meta property="og:description" content="Technical deep-dive into engineering a 2D physics engine, continuous collision detection, spring dynamics, and Web Audio synthesized soundscapes." />
+    <meta property="og:title" content="Zach Heindel | Case Study: React Pixel Pinball" />
+    <meta property="og:description"
+        content="Web technologies used and project summary for React Pixel Pinball: custom 2D physics, line-segment collision detection, and Web Audio synthesis." />
 
-    <!-- AI SEO & Search Engine Structured Data -->
+    <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
       "headline": "React Pixel Pinball: 2D Physics Engine & Continuous Collision Detection",
-      "description": "Comprehensive engineering analysis of constructing a high-performance 2D pinball physics simulator using HTML5 Canvas, impulse resolution, line-segment projection, and Web Audio API synthesis.",
+      "description": "Case study detailing web technologies and project summary for React Pixel Pinball.",
       "author": {
         "@type": "Person",
         "name": "Zach Heindel"
       },
-      "dependencies": "React 18, HTML5 Canvas, Vector Physics, Web Audio API",
-      "proficiencyLevel": "Advanced"
+      "dependencies": "React 18, HTML5 Canvas 2D, Vector Physics, requestAnimationFrame, Web Audio API"
     }
     </script>
-    <link href="../../2026/media/zqh-portfolio.png" rel="icon" type="image/png">
 
-    <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="../case-study-branded.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="../case-study-branded.css" />
 </head>
 
 <body>
-
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="../index.html" class="nav-brand">
-                ZQH<span>.</span>WEBPRO
-            </a>
-            <div class="nav-links">
-                <a href="./index.html" class="nav-btn nav-btn-launch">
-                    <i class="fa-solid fa-play"></i> Launch
-                </a>
-                <a href="../index.html" class="nav-btn">
-                    <i class="fa-solid fa-arrow-left"></i> Interactive Projects
-                </a>
+    <div class="page-wrap">
+        <header class="site-header">
+            <div class="header-top">
+                <a href="../index.html" class="brand-logo">ZQH<span>.</span>WEBPRO</a>
+                <div class="header-actions">
+                    <a href="./index.html" class="launch-btn">
+                        <i class="fa-solid fa-play"></i> Play Pinball
+                    </a>
+                    <a href="../index.html" class="back-btn">
+                        <i class="fa-solid fa-arrow-left"></i> Interactive Projects
+                    </a>
+                </div>
             </div>
-        </div>
-    </header>
-
-    <main class="container blog-container">
-
-        <div class="case-hero">
-            <div class="accent-line">
-                <span class="section-label">CASE STUDY // SUMMARY OF LEARNINGS</span>
+            <div class="header-line"></div>
+            <div class="header-meta-row">
+                <div class="header-sub-title">
+                    <i class="fa-solid fa-atom"></i> Case Study // 2D Physics &amp; Vector Math
+                </div>
+                <div class="header-tech-badge">
+                    Zach Heindel &bull; Interactive Engineering
+                </div>
             </div>
-            <div class="post-meta-row">
-                <span class="author">Zach Heindel</span>
-                <span class="meta-sep">•</span>
-                <span class="meta-topic">2D Vector Physics &amp; Continuous Collision Detection</span>
-                <span class="meta-sep">•</span>
-                <span class="meta-time">3 Min Read</span>
-            </div>
-            <h1 class="hero-title">
-                React Pixel Pinball: <span class="highlight">2D Arcade Engine</span>
-            </h1>
-            <p class="hero-subtitle">
-                A custom-engineered retro pinball simulation combining HTML5 Canvas rendering, discrete collision geometry, spring-loaded plunger mechanics, continuous raycasting, and synthesized audio.
-            </p>
-            <div class="badge-row">
-                <span class="tag amber"><i class="fa-solid fa-code"></i> React + HTML5 Canvas</span>
-                <span class="tag"><i class="fa-solid fa-gamepad"></i> 2D Physics Engine</span>
-                <span class="tag"><i class="fa-solid fa-circle-notch"></i> Raycast Collision Detection</span>
-                <span class="tag"><i class="fa-solid fa-arrows-spin"></i> Flipper Angular Torque</span>
-                <span class="tag"><i class="fa-solid fa-volume-high"></i> Web Audio API</span>
-            </div>
-        </div>
+        </header>
 
-        <!-- SECTION: WHAT WAS LEARNED -->
-        <section class="section-block">
-            <div class="summary-label-row">
-                <span class="section-label">KEY TAKEAWAYS // ENGINEERING SUMMARY</span>
-            </div>
-
-            <div class="learnings-summary-box">
-                <p>
-                    Architecting Pixel Pinball reinforced the necessity of continuous raycasting and sub-stepped physics when modeling high-velocity ballistic motion on an HTML5 canvas. Isolating keyboard event listeners and canvas rendering loops from React's virtual DOM reconciliation cycle ensured a deterministic, jitter-free 60 FPS update loop. Computing Euclidean point-to-segment projections mathematically eliminated flipper tunneling bugs and provided authentic angular rebound impulses. Overall, the project demonstrated that building custom 2D vector physics engines yields superior performance and tactile feedback compared to importing monolithic third-party gaming libraries.
+        <main>
+            <section class="cs-hero">
+                <h1 class="cs-title">React Pixel Pinball: <span>2D Arcade Engine</span></h1>
+                <p class="cs-subtitle">
+                    A custom-built retro pinball simulator combining HTML5 Canvas rendering, sub-stepped 2D vector physics, spring-loaded plunger mechanics, and synthesized arcade sound effects.
                 </p>
-            </div>
-            <div class="summary-action-area">
-                <a href="./index.html" class="btn-launch-project">
-                    <i class="fa-solid fa-play"></i> Launch Pixel Pinball <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-        </section>
+            </section>
 
-    </main>
+            <section class="cs-grid">
+                <article class="cs-card">
+                    <div class="pcard-category">
+                        <i class="fa-solid fa-microchip"></i> Web Technologies Used
+                    </div>
+                    <h2 class="cs-card-title">Core Tech Stack</h2>
+                    <div class="pcard-tags">
+                        <span class="tag">React 18</span>
+                        <span class="tag">Canvas 2D API</span>
+                        <span class="tag">Vector Physics</span>
+                        <span class="tag">requestAnimationFrame</span>
+                        <span class="tag">Web Audio API</span>
+                        <span class="tag">Zero Physics Libs</span>
+                    </div>
+                    <ul class="cs-tech-list">
+                        <li><span><strong>HTML5 Canvas 2D &amp; RAF Loop:</strong> Drives deterministic 60 FPS ball rendering and table lighting effects outside React's render cycle.</span></li>
+                        <li><span><strong>Custom Vector Physics:</strong> Handles gravity, sub-stepped Euler integration, bumper restitution, and flipper angular torque from scratch.</span></li>
+                        <li><span><strong>Line-Segment Raycasting:</strong> Computes Euclidean point-to-segment projections to prevent high-speed ball tunneling through flippers.</span></li>
+                        <li><span><strong>React 18 &amp; Web Audio API:</strong> Manages scoreboard HUD overlays while synthesizing crisp mechanical bumper and flipper audio cues.</span></li>
+                    </ul>
+                </article>
+
+                <article class="cs-card">
+                    <div class="pcard-category">
+                        <i class="fa-solid fa-align-left"></i> Project Summary
+                    </div>
+                    <h2 class="cs-card-title">Overview &amp; Architecture</h2>
+                    <div class="cs-summary-body">
+                        <p>
+                            React Pixel Pinball is a browser-native arcade simulation built completely without third-party physics engines. Ballistic ball trajectories, spring-loaded plunger launches, bumper rebounds, and rotating flippers are solved directly with sub-stepped 2D vector math and continuous collision checks.
+                        </p>
+                        <p>
+                            By isolating keyboard listeners and the animation frame loop from React's virtual DOM reconciliation, the table maintains jitter-free 60 FPS responsiveness. The custom physics approach eliminates tunneling artifacts and yields tighter, more authentic arcade control than generic physics wrappers.
+                        </p>
+                    </div>
+                    <div class="pcard-footer">
+                        <a href="./index.html" class="cs-footer-launch">
+                            <span class="pcard-link-text"><i class="fa-solid fa-play"></i> Play React Pixel Pinball</span>
+                            <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
 
     <!-- Fixed Bottom Interactive Projects Dock -->
     <nav class="fixed-bottom-dock" aria-label="Interactive Projects Navigation">
         <div class="dock-inner">
             <div class="dock-header-label">
-                <i class="fa-solid fa-shapes"></i> Projects
+                <i class="fa-solid fa-shapes"></i> <span>Projects</span>
             </div>
             <div class="dock-cards-scroll">
                 <a href="../synth-rider/case-study.html" class="dock-card">

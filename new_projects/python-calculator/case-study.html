@@ -4,113 +4,129 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zach Heindel | Case Study: Chess PyCalc Position Evaluation Engine</title>
+    <meta name="theme-color" content="#08080a" />
+    <title>Zach Heindel | Case Study: Chess PyCalc</title>
     <meta name="description"
-        content="Technical case study of Chess PyCalc: Heuristic chess position evaluation, Piece-Square Table matrices, dynamic sigmoid probability curves, and CRT terminal shaders." />
+        content="Case study of Chess PyCalc: web technologies used and project summary covering heuristic chess evaluation, Piece-Square Tables, FEN parsing, and CRT terminal styling." />
+    <meta name="author" content="Zach Heindel" />
     <link rel="canonical" href="https://zqhwebpro.github.io/portfolio/new_projects/python-calculator/case-study.html" />
+    <link rel="icon" href="../favicon.png" type="image/png" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph / Social SEO -->
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://zqhwebpro.github.io/portfolio/new_projects/python-calculator/case-study.html" />
-    <meta property="og:title" content="Case Study: Chess PyCalc Engine | Zach Heindel" />
-    <meta property="og:description" content="Technical deep-dive into heuristic position evaluation algorithms, 64-square Piece-Square Tables, and FEN parsing." />
+    <meta property="og:title" content="Zach Heindel | Case Study: Chess PyCalc" />
+    <meta property="og:description"
+        content="Web technologies used and project summary for Chess PyCalc: heuristic evaluation matrices, FEN parsing, and retro terminal math parsing." />
 
-    <!-- AI SEO & Search Engine Structured Data -->
+    <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
-      "headline": "Chess PyCalc: Algorithmic Heuristic Position Evaluation & FEN Analysis",
-      "description": "Comprehensive engineering case study analyzing heuristic chess piece valuation, Piece-Square Table spatial positional weighting, sigmoid win probability curves, and CRT scanline terminal design.",
+      "headline": "Chess PyCalc: Heuristic Position Evaluation & FEN Analysis",
+      "description": "Case study detailing web technologies and project summary for Chess PyCalc.",
       "author": {
         "@type": "Person",
         "name": "Zach Heindel"
       },
-      "dependencies": "Vanilla JavaScript (ES6+), Tailwind CSS, Game Theory Algorithms",
-      "proficiencyLevel": "Intermediate"
+      "dependencies": "Vanilla JavaScript (ES6+), Heuristic AI, FEN Parser, Piece-Square Tables, Tailwind CSS"
     }
     </script>
-    <link href="../../2026/media/zqh-portfolio.png" rel="icon" type="image/png">
 
-    <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="../case-study-branded.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="../case-study-branded.css" />
 </head>
 
 <body>
-
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="../index.html" class="nav-brand">
-                ZQH<span>.</span>WEBPRO
-            </a>
-            <div class="nav-links">
-                <a href="./index.html" class="nav-btn nav-btn-launch">
-                    <i class="fa-solid fa-play"></i> Launch
-                </a>
-                <a href="../index.html" class="nav-btn">
-                    <i class="fa-solid fa-arrow-left"></i> Interactive Projects
-                </a>
+    <div class="page-wrap">
+        <header class="site-header">
+            <div class="header-top">
+                <a href="../index.html" class="brand-logo">ZQH<span>.</span>WEBPRO</a>
+                <div class="header-actions">
+                    <a href="./index.html" class="launch-btn">
+                        <i class="fa-solid fa-play"></i> Calculate Delta
+                    </a>
+                    <a href="../index.html" class="back-btn">
+                        <i class="fa-solid fa-arrow-left"></i> Interactive Projects
+                    </a>
+                </div>
             </div>
-        </div>
-    </header>
-
-    <main class="container blog-container">
-
-        <div class="case-hero">
-            <div class="accent-line">
-                <span class="section-label">CASE STUDY // SUMMARY OF LEARNINGS</span>
+            <div class="header-line"></div>
+            <div class="header-meta-row">
+                <div class="header-sub-title">
+                    <i class="fa-solid fa-chess-knight"></i> Case Study // Heuristic AI &amp; Matrices
+                </div>
+                <div class="header-tech-badge">
+                    Zach Heindel &bull; Interactive Engineering
+                </div>
             </div>
-            <div class="post-meta-row">
-                <span class="author">Zach Heindel</span>
-                <span class="meta-sep">•</span>
-                <span class="meta-topic">Heuristic AI &amp; Lexer-Parser Math Engines</span>
-                <span class="meta-sep">•</span>
-                <span class="meta-time">3 Min Read</span>
-            </div>
-            <h1 class="hero-title">
-                Chess PyCalc: <span class="highlight">Heuristic Position Evaluator</span>
-            </h1>
-            <p class="hero-subtitle">
-                Retro terminal chess evaluation engine with dynamic Piece-Square Table matrices, FEN parsing, and sigmoid win-probability delta curves.
-            </p>
-            <div class="badge-row">
-                <span class="tag amber"><i class="fa-solid fa-code"></i> Vanilla JS (ES6+)</span>
-                <span class="tag"><i class="fa-solid fa-chess-knight"></i> Heuristic AI</span>
-                <span class="tag"><i class="fa-solid fa-table-cells"></i> Piece-Square Tables</span>
-                <span class="tag"><i class="fa-solid fa-square-root-variable"></i> FEN Parser</span>
-                <span class="tag"><i class="fa-solid fa-terminal"></i> CRT Scanline UI</span>
-            </div>
-        </div>
+        </header>
 
-        <!-- SECTION: WHAT WAS LEARNED -->
-        <section class="section-block">
-            <div class="summary-label-row">
-                <span class="section-label">KEY TAKEAWAYS // ENGINEERING SUMMARY</span>
-            </div>
-
-            <div class="learnings-summary-box">
-                <p>
-                    Building this project demonstrated how a robust Lexer-Parser tokenizer architecture transforms raw mathematical input into structured syntax trees, cleanly handling complex operator precedence and nested parentheses. Simulating a vintage CRT terminal interface highlighted the value of monospace typography, phosphor glow filters, and scanline shaders in establishing a focused user experience. Decoupling the arithmetic evaluation engine from UI state management ensured testable calculation logic and prevented edge cases with floating-point arithmetic. The implementation proved that pairing retro computer aesthetics with strict mathematical parsing creates an engaging, reliable developer utility.
+        <main>
+            <section class="cs-hero">
+                <h1 class="cs-title">Chess PyCalc: <span>Heuristic Position Evaluator</span></h1>
+                <p class="cs-subtitle">
+                    A retro terminal chess and calculation engine combining 64-square Piece-Square Table weighting, FEN board parsing, and sigmoid win-probability delta curves.
                 </p>
-            </div>
-            <div class="summary-action-area">
-                <a href="./index.html" class="btn-launch-project">
-                    <i class="fa-solid fa-play"></i> Launch Chess PyCalc <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-        </section>
+            </section>
 
-    </main>
+            <section class="cs-grid">
+                <article class="cs-card">
+                    <div class="pcard-category">
+                        <i class="fa-solid fa-microchip"></i> Web Technologies Used
+                    </div>
+                    <h2 class="cs-card-title">Core Tech Stack</h2>
+                    <div class="pcard-tags">
+                        <span class="tag">Vanilla JS (ES6+)</span>
+                        <span class="tag">Heuristic AI</span>
+                        <span class="tag">FEN Parser</span>
+                        <span class="tag">Piece-Square Tables</span>
+                        <span class="tag">Tailwind CSS</span>
+                        <span class="tag">CRT Scanline UI</span>
+                    </div>
+                    <ul class="cs-tech-list">
+                        <li><span><strong>Vanilla JavaScript (ES6+):</strong> Runs decoupled expression lexing, parsing, and heuristic board evaluation directly in the browser.</span></li>
+                        <li><span><strong>Piece-Square Tables &amp; FEN Parser:</strong> Decodes board positions and applies spatial positional weights with sigmoid win-probability curves.</span></li>
+                        <li><span><strong>Tailwind CSS &amp; CRT Shaders:</strong> Combines responsive utility styling with monospace typography, phosphor glow, and scanline overlays.</span></li>
+                        <li><span><strong>Decoupled Math Engine:</strong> Keeps evaluation logic isolated from DOM state for predictable precision and edge-case handling.</span></li>
+                    </ul>
+                </article>
+
+                <article class="cs-card">
+                    <div class="pcard-category">
+                        <i class="fa-solid fa-align-left"></i> Project Summary
+                    </div>
+                    <h2 class="cs-card-title">Overview &amp; Architecture</h2>
+                    <div class="cs-summary-body">
+                        <p>
+                            Chess PyCalc blends classical game-theory evaluation algorithms with a focused vintage CRT terminal interface. Using 64-square Piece-Square Table matrices, FEN position parsing, and a clean lexer-parser architecture, it translates raw board and mathematical inputs into structured evaluations and win-probability deltas.
+                        </p>
+                        <p>
+                            Keeping the arithmetic and heuristic engine strictly separated from UI state management ensures clean, testable computation without floating-point quirks. Monospace formatting, phosphor glow filters, and scanline effects give the utility an engaging, distraction-free developer feel.
+                        </p>
+                    </div>
+                    <div class="pcard-footer">
+                        <a href="./index.html" class="cs-footer-launch">
+                            <span class="pcard-link-text"><i class="fa-solid fa-play"></i> Launch Chess PyCalc</span>
+                            <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
 
     <!-- Fixed Bottom Interactive Projects Dock -->
     <nav class="fixed-bottom-dock" aria-label="Interactive Projects Navigation">
         <div class="dock-inner">
             <div class="dock-header-label">
-                <i class="fa-solid fa-shapes"></i> Projects
+                <i class="fa-solid fa-shapes"></i> <span>Projects</span>
             </div>
             <div class="dock-cards-scroll">
                 <a href="../synth-rider/case-study.html" class="dock-card">

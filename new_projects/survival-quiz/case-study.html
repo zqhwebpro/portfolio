@@ -4,113 +4,128 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zach Heindel | Case Study: Survival Quiz State Machine Engine</title>
+    <meta name="theme-color" content="#08080a" />
+    <title>Zach Heindel | Case Study: Survival Quiz</title>
     <meta name="description"
-        content="Technical case study of Survival Quiz: Deterministic branching state machines, CRT scanline canvas post-processing, and procedural Web Audio synthesis." />
+        content="Case study of Survival Quiz: web technologies used and project summary covering deterministic finite state machines, CRT scanline shaders, and Web Audio drones." />
+    <meta name="author" content="Zach Heindel" />
     <link rel="canonical" href="https://zqhwebpro.github.io/portfolio/new_projects/survival-quiz/case-study.html" />
+    <link rel="icon" href="../favicon.png" type="image/png" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph / Social SEO -->
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://zqhwebpro.github.io/portfolio/new_projects/survival-quiz/case-study.html" />
-    <meta property="og:title" content="Case Study: Survival Quiz Narrative Engine | Zach Heindel" />
-    <meta property="og:description" content="Technical deep-dive into deterministic state machines, branching dialog trees, CRT post-processing, and procedural audio synthesis." />
+    <meta property="og:title" content="Zach Heindel | Case Study: Survival Quiz" />
+    <meta property="og:description"
+        content="Web technologies used and project summary for Survival Quiz: branching state machines, CSS CRT shaders, and procedural Web Audio synthesis." />
 
-    <!-- AI SEO & Search Engine Structured Data -->
+    <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
       "headline": "Survival Quiz: Deterministic Finite State Machine & Web Audio Synthesis",
-      "description": "Comprehensive engineering case study analyzing deterministic branching dialog trees, CSS CRT scanline post-processing shaders, Web Audio acoustic synthesis, and responsive narrative state architecture.",
+      "description": "Case study detailing web technologies and project summary for Survival Quiz.",
       "author": {
         "@type": "Person",
         "name": "Zach Heindel"
       },
-      "dependencies": "JavaScript (ES6+), Web Audio API, CSS Grid, SVG Filters",
-      "proficiencyLevel": "Intermediate"
+      "dependencies": "JavaScript (ES6+), Finite State Machine, Web Audio API, CRT Scanline Shaders, CSS Grid"
     }
     </script>
-    <link href="../../2026/media/zqh-portfolio.png" rel="icon" type="image/png">
 
-    <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="../case-study-branded.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="../case-study-branded.css" />
 </head>
 
 <body>
-
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="../index.html" class="nav-brand">
-                ZQH<span>.</span>WEBPRO
-            </a>
-            <div class="nav-links">
-                <a href="./index.html" class="nav-btn nav-btn-launch">
-                    <i class="fa-solid fa-play"></i> Launch
-                </a>
-                <a href="../index.html" class="nav-btn">
-                    <i class="fa-solid fa-arrow-left"></i> Interactive Projects
-                </a>
+    <div class="page-wrap">
+        <header class="site-header">
+            <div class="header-top">
+                <a href="../index.html" class="brand-logo">ZQH<span>.</span>WEBPRO</a>
+                <div class="header-actions">
+                    <a href="./index.html" class="launch-btn">
+                        <i class="fa-solid fa-play"></i> Enter Terminal
+                    </a>
+                    <a href="../index.html" class="back-btn">
+                        <i class="fa-solid fa-arrow-left"></i> Interactive Projects
+                    </a>
+                </div>
             </div>
-        </div>
-    </header>
-
-    <main class="container blog-container">
-
-        <div class="case-hero">
-            <div class="accent-line">
-                <span class="section-label">CASE STUDY // SUMMARY OF LEARNINGS</span>
+            <div class="header-line"></div>
+            <div class="header-meta-row">
+                <div class="header-sub-title">
+                    <i class="fa-solid fa-terminal"></i> Case Study // State Machine &amp; Audio DSP
+                </div>
+                <div class="header-tech-badge">
+                    Zach Heindel &bull; Interactive Engineering
+                </div>
             </div>
-            <div class="post-meta-row">
-                <span class="author">Zach Heindel</span>
-                <span class="meta-sep">•</span>
-                <span class="meta-topic">State Machine Architectures &amp; Branching Narratives</span>
-                <span class="meta-sep">•</span>
-                <span class="meta-time">3 Min Read</span>
-            </div>
-            <h1 class="hero-title">
-                Survival Quiz: <span class="highlight">Branching State Machine Terminal</span>
-            </h1>
-            <p class="hero-subtitle">
-                Retro CRT terminal survival narrative with deterministic Directed Acyclic Graph state trees, CSS scanline shaders, and reactive Web Audio drones.
-            </p>
-            <div class="badge-row">
-                <span class="tag amber"><i class="fa-solid fa-code"></i> JavaScript (ES6+)</span>
-                <span class="tag"><i class="fa-solid fa-sitemap"></i> State Machine Engine</span>
-                <span class="tag"><i class="fa-solid fa-volume-high"></i> Web Audio Drones</span>
-                <span class="tag"><i class="fa-solid fa-tv"></i> CRT Scanline Shaders</span>
-                <span class="tag"><i class="fa-solid fa-diagram-project"></i> Dynamic Consequence Tree</span>
-            </div>
-        </div>
+        </header>
 
-        <!-- SECTION: WHAT WAS LEARNED -->
-        <section class="section-block">
-            <div class="summary-label-row">
-                <span class="section-label">KEY TAKEAWAYS // ENGINEERING SUMMARY</span>
-            </div>
-
-            <div class="learnings-summary-box">
-                <p>
-                    Architecting this interactive survival quiz highlighted the efficiency of modeling non-linear narrative decisions using deterministic directed graph state machines. Structuring question paths with weighted consequence metrics allowed user choices to dynamically influence survival probabilities, unlock adaptive storylines, and branch into distinct endings. Prioritizing instant visual feedback through micro-animations and status meters significantly deepened reader engagement and tension during high-stakes dilemma questions. Ultimately, the build proved that clean modular state management enables rich interactive storytelling experiences without requiring complex backend database infrastructure.
+        <main>
+            <section class="cs-hero">
+                <h1 class="cs-title">Survival Quiz: <span>Branching State Machine Terminal</span></h1>
+                <p class="cs-subtitle">
+                    A retro CRT terminal survival simulator driven by deterministic branching state trees, weighted consequence metrics, and procedural Web Audio drones.
                 </p>
-            </div>
-            <div class="summary-action-area">
-                <a href="./index.html" class="btn-launch-project">
-                    <i class="fa-solid fa-play"></i> Launch Survival Quiz <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-        </section>
+            </section>
 
-    </main>
+            <section class="cs-grid">
+                <article class="cs-card">
+                    <div class="pcard-category">
+                        <i class="fa-solid fa-microchip"></i> Web Technologies Used
+                    </div>
+                    <h2 class="cs-card-title">Core Tech Stack</h2>
+                    <div class="pcard-tags">
+                        <span class="tag">JavaScript (ES6+)</span>
+                        <span class="tag">Finite State Machine</span>
+                        <span class="tag">Web Audio Synthesizer</span>
+                        <span class="tag">CRT Scanline Shaders</span>
+                        <span class="tag">CSS Grid</span>
+                    </div>
+                    <ul class="cs-tech-list">
+                        <li><span><strong>Finite State Machine (ES6+):</strong> Models non-linear decision trees and weighted consequence metrics entirely client-side.</span></li>
+                        <li><span><strong>Web Audio API:</strong> Synthesizes dual-oscillator ambient drones and interactive sound cues that shift with survival tension.</span></li>
+                        <li><span><strong>CSS CRT Scanline Shaders:</strong> Layers retro phosphor glow, scanline overlays, and status micro-animations with zero external assets.</span></li>
+                        <li><span><strong>CSS Grid &amp; Semantic HTML:</strong> Organizes terminal panels, dilemma cards, and live survival status meters across screen sizes.</span></li>
+                    </ul>
+                </article>
+
+                <article class="cs-card">
+                    <div class="pcard-category">
+                        <i class="fa-solid fa-align-left"></i> Project Summary
+                    </div>
+                    <h2 class="cs-card-title">Overview &amp; Architecture</h2>
+                    <div class="cs-summary-body">
+                        <p>
+                            Survival Quiz structures interactive storytelling as a deterministic directed graph state machine running cleanly in the browser. Each dilemma choice applies weighted consequence metrics that dynamically update survival probability, unlock adaptive narrative paths, and branch into distinct endings.
+                        </p>
+                        <p>
+                            Instant visual feedback through animated status meters, CRT terminal styling, and reactive Web Audio drones builds tension without needing a backend database. The modular state model makes expanding scenarios and balancing outcomes straightforward and reliable.
+                        </p>
+                    </div>
+                    <div class="pcard-footer">
+                        <a href="./index.html" class="cs-footer-launch">
+                            <span class="pcard-link-text"><i class="fa-solid fa-play"></i> Launch Survival Quiz</span>
+                            <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
 
     <!-- Fixed Bottom Interactive Projects Dock -->
     <nav class="fixed-bottom-dock" aria-label="Interactive Projects Navigation">
         <div class="dock-inner">
             <div class="dock-header-label">
-                <i class="fa-solid fa-shapes"></i> Projects
+                <i class="fa-solid fa-shapes"></i> <span>Projects</span>
             </div>
             <div class="dock-cards-scroll">
                 <a href="../synth-rider/case-study.html" class="dock-card">

@@ -4,113 +4,129 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zach Heindel | Case Study: The Wacky Things Store (C# ASP.NET Core MVC)</title>
+    <meta name="theme-color" content="#08080a" />
+    <title>Zach Heindel | Case Study: The Wacky Things Store</title>
     <meta name="description"
-        content="Technical case study of The Wacky Things Store: ASP.NET Core MVC architecture, Entity Framework Core relational modeling, and playful interactive styling." />
+        content="Case study of The Wacky Things Store: web technologies used and project summary covering ASP.NET Core MVC, C# 12, Entity Framework Core, and reactive storefront UX." />
+    <meta name="author" content="Zach Heindel" />
     <link rel="canonical" href="https://zqhwebpro.github.io/portfolio/new_projects/wacky-things-store/case-study.html" />
+    <link rel="icon" href="../favicon.png" type="image/png" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph / Social SEO -->
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://zqhwebpro.github.io/portfolio/new_projects/wacky-things-store/case-study.html" />
-    <meta property="og:title" content="Case Study: The Wacky Things Store | Zach Heindel" />
-    <meta property="og:description" content="Technical deep-dive into full-stack C# ASP.NET Core MVC e-commerce architecture, SQL schema design, and whimsical UX." />
+    <meta property="og:title" content="Zach Heindel | Case Study: The Wacky Things Store" />
+    <meta property="og:description"
+        content="Web technologies used and project summary for The Wacky Things Store: ASP.NET Core MVC, C# 12, Entity Framework Core, and playful e-commerce UI." />
 
-    <!-- AI SEO & Search Engine Structured Data -->
+    <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
       "headline": "The Wacky Things Store: Full-Stack ASP.NET Core MVC Architecture",
-      "description": "Comprehensive engineering case study analyzing ASP.NET Core MVC architecture, Entity Framework Core object-relational mapping, binary image streaming, and interactive storefront UX.",
+      "description": "Case study detailing web technologies and project summary for The Wacky Things Store.",
       "author": {
         "@type": "Person",
         "name": "Zach Heindel"
       },
-      "dependencies": "ASP.NET Core, C# 12, Entity Framework Core, SQL Server / SQLite",
-      "proficiencyLevel": "Advanced"
+      "dependencies": "ASP.NET Core, C# 12, Entity Framework Core, MVC Architecture, REST Services"
     }
     </script>
-    <link href="../../2026/media/zqh-portfolio.png" rel="icon" type="image/png">
 
-    <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="../case-study-branded.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="../case-study-branded.css" />
 </head>
 
 <body>
-
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="../index.html" class="nav-brand">
-                ZQH<span>.</span>WEBPRO
-            </a>
-            <div class="nav-links">
-                <a href="./index.html" class="nav-btn nav-btn-launch">
-                    <i class="fa-solid fa-play"></i> Launch
-                </a>
-                <a href="../index.html" class="nav-btn">
-                    <i class="fa-solid fa-arrow-left"></i> Interactive Projects
-                </a>
+    <div class="page-wrap">
+        <header class="site-header">
+            <div class="header-top">
+                <a href="../index.html" class="brand-logo">ZQH<span>.</span>WEBPRO</a>
+                <div class="header-actions">
+                    <a href="./index.html" class="launch-btn">
+                        <i class="fa-solid fa-play"></i> View Architecture
+                    </a>
+                    <a href="../index.html" class="back-btn">
+                        <i class="fa-solid fa-arrow-left"></i> Interactive Projects
+                    </a>
+                </div>
             </div>
-        </div>
-    </header>
-
-    <main class="container blog-container">
-
-        <div class="case-hero">
-            <div class="accent-line">
-                <span class="section-label">CASE STUDY // SUMMARY OF LEARNINGS</span>
+            <div class="header-line"></div>
+            <div class="header-meta-row">
+                <div class="header-sub-title">
+                    <i class="fa-solid fa-server"></i> Case Study // ASP.NET Core &amp; C#
+                </div>
+                <div class="header-tech-badge">
+                    Zach Heindel &bull; Interactive Engineering
+                </div>
             </div>
-            <div class="post-meta-row">
-                <span class="author">Zach Heindel</span>
-                <span class="meta-sep">•</span>
-                <span class="meta-topic">Full-Stack ASP.NET Core &amp; Relational E-Commerce</span>
-                <span class="meta-sep">•</span>
-                <span class="meta-time">3 Min Read</span>
-            </div>
-            <h1 class="hero-title">
-                The Wacky Things Store: <span class="highlight">Full-Stack E-Commerce Engine</span>
-            </h1>
-            <p class="hero-subtitle">
-                Surreal novelty e-commerce platform built with ASP.NET Core MVC, C#, Entity Framework Core, relational SQL architecture, and whimsical interactive styling.
-            </p>
-            <div class="badge-row">
-                <span class="tag amber"><i class="fa-solid fa-code"></i> ASP.NET Core</span>
-                <span class="tag"><i class="fa-solid fa-server"></i> C# 12 / MVC</span>
-                <span class="tag"><i class="fa-solid fa-database"></i> Entity Framework Core</span>
-                <span class="tag"><i class="fa-solid fa-cart-shopping"></i> Reactive Cart State</span>
-                <span class="tag"><i class="fa-solid fa-wand-magic-sparkles"></i> Whimsical UI</span>
-            </div>
-        </div>
+        </header>
 
-        <!-- SECTION: WHAT WAS LEARNED -->
-        <section class="section-block">
-            <div class="summary-label-row">
-                <span class="section-label">KEY TAKEAWAYS // ENGINEERING SUMMARY</span>
-            </div>
-
-            <div class="learnings-summary-box">
-                <p>
-                    Building the Wacky Things Store demonstrated how playful, surreal UX patterns and unexpected visual interactions can revitalize traditional e-commerce browsing without sacrificing core checkout usability. Managing an immutable shopping cart state with reactive totals, coupon logic, and persistent storage showed the importance of predictable unidirectional data flow. Pairing vibrant, harmonious color schemes with micro-interactions and quirky inventory cards boosted user delight and exploratory clicking. The project highlighted that e-commerce interfaces can be daring, artistic, and characterful while maintaining clear transactional clarity and accessible product navigation.
+        <main>
+            <section class="cs-hero">
+                <h1 class="cs-title">The Wacky Things Store: <span>Full-Stack E-Commerce Engine</span></h1>
+                <p class="cs-subtitle">
+                    A whimsical novelty storefront built on ASP.NET Core MVC, C# 12, Entity Framework Core, and reactive shopping cart state management.
                 </p>
-            </div>
-            <div class="summary-action-area">
-                <a href="./index.html" class="btn-launch-project">
-                    <i class="fa-solid fa-play"></i> Launch Wacky Store <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-        </section>
+            </section>
 
-    </main>
+            <section class="cs-grid">
+                <article class="cs-card">
+                    <div class="pcard-category">
+                        <i class="fa-solid fa-microchip"></i> Web Technologies Used
+                    </div>
+                    <h2 class="cs-card-title">Core Tech Stack</h2>
+                    <div class="pcard-tags">
+                        <span class="tag">ASP.NET Core</span>
+                        <span class="tag">C# 12</span>
+                        <span class="tag">Entity Framework Core</span>
+                        <span class="tag">MVC Architecture</span>
+                        <span class="tag">REST Services</span>
+                        <span class="tag">Reactive Cart State</span>
+                    </div>
+                    <ul class="cs-tech-list">
+                        <li><span><strong>ASP.NET Core MVC &amp; C# 12:</strong> Structures strongly typed controllers, Razor views, and REST endpoints for catalog and order flows.</span></li>
+                        <li><span><strong>Entity Framework Core &amp; SQL:</strong> Models relational product catalogs, categories, and inventory records cleanly through ORM migrations.</span></li>
+                        <li><span><strong>Reactive Shopping Cart State:</strong> Tracks item quantities, coupon calculations, and live totals with persistent client storage.</span></li>
+                        <li><span><strong>Custom CSS Micro-Interactions:</strong> Pairs playful novelty product cards and bold color systems with clear, accessible checkout usability.</span></li>
+                    </ul>
+                </article>
+
+                <article class="cs-card">
+                    <div class="pcard-category">
+                        <i class="fa-solid fa-align-left"></i> Project Summary
+                    </div>
+                    <h2 class="cs-card-title">Overview &amp; Architecture</h2>
+                    <div class="cs-summary-body">
+                        <p>
+                            The Wacky Things Store combines playful, surreal novelty product browsing with disciplined full-stack e-commerce engineering. Built on ASP.NET Core MVC and Entity Framework Core, the backend cleanly separates relational inventory data, business logic, and RESTful storefront services.
+                        </p>
+                        <p>
+                            On the frontend, unidirectional cart state management handles dynamic subtotals, promo codes, and persistent storage predictably. Pairing expressive visual styling with clear transactional hierarchy shows how characterful storefronts can stay fast, intuitive, and easy to navigate.
+                        </p>
+                    </div>
+                    <div class="pcard-footer">
+                        <a href="./index.html" class="cs-footer-launch">
+                            <span class="pcard-link-text"><i class="fa-solid fa-play"></i> Launch Wacky Things Store</span>
+                            <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
 
     <!-- Fixed Bottom Interactive Projects Dock -->
     <nav class="fixed-bottom-dock" aria-label="Interactive Projects Navigation">
         <div class="dock-inner">
             <div class="dock-header-label">
-                <i class="fa-solid fa-shapes"></i> Projects
+                <i class="fa-solid fa-shapes"></i> <span>Projects</span>
             </div>
             <div class="dock-cards-scroll">
                 <a href="../synth-rider/case-study.html" class="dock-card">
