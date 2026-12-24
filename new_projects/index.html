@@ -5,22 +5,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#08080a" />
-    <title>Zach Heindel | ZQH.WEBPRO — Interactive Web Engineering &amp; Projects Showcase</title>
+    <title>Zach Heindel | ZQHWEBPRO — Interactive Web Engineering &amp; Projects Showcase</title>
     <meta name="description"
         content="Explore Zach Heindel's interactive engineering laboratory: 3D perspective canvas simulators, MediaPipe WASM computer vision, custom 2D physics engines, algorithmic AI heuristics, and full-stack software." />
     <meta name="keywords"
-        content="Zach Heindel, ZQH.WEBPRO, Web Developer, Interactive Web Apps, 2D Physics Engine, MediaPipe WASM, Canvas 3D, Web Audio API, CSS 3D Transforms, .NET Core, C#, Vanilla JavaScript, React" />
+        content="Zach Heindel, ZQHWEBPRO, Web Developer, Interactive Web Apps, 2D Physics Engine, MediaPipe WASM, Canvas 3D, Web Audio API, CSS 3D Transforms, .NET Core, C#, Vanilla JavaScript, React" />
     <meta name="author" content="Zach Heindel" />
     <link rel="canonical" href="https://zqhwebpro.github.io/portfolio/new_projects/" />
     <link rel="icon" href="./favicon.png" type="image/png" />
 
     <!-- Open Graph / Social SEO -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Zach Heindel | ZQH.WEBPRO — Interactive Web Engineering Showcase" />
+    <meta property="og:title" content="Zach Heindel | ZQHWEBPRO — Interactive Web Engineering Showcase" />
     <meta property="og:description"
         content="Technical showcase of interactive web applications: 3D canvas perspective, MediaPipe computer vision hand tracking, custom 2D physics engines, and full-stack architecture." />
     <meta property="og:url" content="https://zqhwebpro.github.io/portfolio/new_projects/" />
-    <meta property="og:site_name" content="ZQH.WEBPRO" />
+    <meta property="og:site_name" content="ZQHWEBPRO" />
 
     <!-- Structured Data / AI SEO (JSON-LD) -->
     <script type="application/ld+json">
@@ -200,11 +200,6 @@
             font-weight: 800;
             display: flex;
             align-items: center;
-            gap: 0;
-        }
-
-        .brand-logo span {
-            color: var(--amber);
         }
 
         .header-line {
@@ -213,62 +208,40 @@
             background: linear-gradient(90deg, rgba(245, 166, 35, 0.4) 0%, rgba(255, 107, 26, 0.2) 50%, rgba(255, 255, 255, 0.05) 100%);
         }
 
-        .header-meta-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            padding-top: 14px;
-        }
-
-        .header-sub-title {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.82rem;
-            font-weight: 600;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--amber);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .header-tech-badge {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
-            color: var(--text-dim);
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 4px 10px;
-            border-radius: 4px;
-        }
-
         .back-btn {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            font-family: 'JetBrains Mono', monospace;
+            gap: 0.45rem;
+            font-family: inherit;
             font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-transform: none;
+            line-height: 1;
             color: var(--amber);
             text-decoration: none;
-            border: 1px solid rgba(245, 166, 35, 0.35);
-            padding: 8px 16px;
-            background: rgba(245, 166, 35, 0.08);
-            border-radius: 6px;
-            transition: all 0.2s ease;
+            border: 1px solid rgba(245, 166, 35, 0.18);
+            padding: 0.48rem 1rem;
+            background: rgba(66, 48, 16, 0.92);
+            border-radius: 9999px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+            transition: all 0.2s ease-in-out;
             white-space: nowrap;
         }
 
+        .back-btn svg {
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+        }
+
         .back-btn:hover {
-            color: #ffffff;
-            border-color: var(--amber);
-            background: rgba(245, 166, 35, 0.2);
-            box-shadow: 0 0 18px rgba(245, 166, 35, 0.3);
-            transform: translateY(-1px);
+            color: #FFBE55;
+            border-color: rgba(245, 166, 35, 0.45);
+            background: rgba(94, 68, 22, 0.96);
+            box-shadow: 0 0 16px rgba(245, 166, 35, 0.28);
+            transform: translateY(-2px);
         }
 
         /* ── Gallery Grid (4 Across on Desktop) ── */
@@ -343,25 +316,7 @@
             display: flex;
             flex-direction: column;
             flex: 1;
-            gap: 10px;
-        }
-
-        /* Category / Discipline Header */
-        .pcard-category {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: #b45309;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .pcard-category i {
-            color: var(--ember);
-            font-size: 0.72rem;
+            gap: 12px;
         }
 
         .pcard-title {
@@ -372,38 +327,49 @@
             color: var(--card-text-head);
             line-height: 1.25;
             transition: color 0.18s ease;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .pcard-title i {
+            color: var(--ember);
+            font-size: 0.96rem;
+            flex-shrink: 0;
         }
 
         .pcard:hover .pcard-title {
             color: #b45309;
         }
 
-        /* Tech Stack Tags */
+        /* Clean Borderless Web Tech Stack Labels */
         .pcard-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
+            align-items: center;
+            row-gap: 4px;
             margin-top: 2px;
         }
 
         .tag {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.64rem;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-            padding: 4px 9px;
-            border-radius: 5px;
-            border: 1px solid #fde68a;
-            background: #fffbe6;
-            color: #92400e;
-            transition: all 0.18s ease;
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            color: #64748b;
+            transition: color 0.18s ease;
             white-space: nowrap;
         }
 
+        .tag:not(:last-child)::after {
+            content: '•';
+            margin: 0 7px;
+            color: #cbd5e1;
+            font-weight: 400;
+        }
+
         .pcard:hover .tag {
-            background: #fef3c7;
-            border-color: #f59e0b;
-            color: #78350f;
+            color: #334155;
         }
 
         /* Card Footer */
@@ -434,25 +400,30 @@
         }
 
         .pcard-arrow {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            border: 1px solid #fde68a;
-            background: #fffbe6;
+            width: 30px;
+            height: 30px;
+            border-radius: 9999px;
+            border: 1px solid rgba(245, 166, 35, 0.22);
+            background: rgba(66, 48, 16, 0.92);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.7rem;
-            color: #d97706;
-            transition: all 0.2s ease;
+            color: var(--amber);
+            transition: all 0.2s ease-in-out;
+            flex-shrink: 0;
+        }
+
+        .pcard-arrow svg {
+            width: 13px;
+            height: 13px;
         }
 
         .pcard:hover .pcard-arrow {
-            border-color: var(--ember);
-            background: var(--ember);
-            color: #ffffff;
+            border-color: rgba(245, 166, 35, 0.5);
+            background: rgba(94, 68, 22, 0.96);
+            color: #FFBE55;
             transform: translateX(4px);
-            box-shadow: 0 0 12px rgba(255, 107, 26, 0.4);
+            box-shadow: 0 0 14px rgba(245, 166, 35, 0.35);
         }
 
         /* ── Case Study Box (Beneath Card, Attached, Smaller, Slides Down on Hover) ── */
@@ -460,14 +431,13 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
             width: 84%;
             margin-top: -30px;
             padding: 37px 12px 7px;
-            background: #e2e8f0;
-            border-left: 1px solid #cbd5e1;
-            border-right: 1px solid #cbd5e1;
-            border-bottom: 1px solid #cbd5e1;
+            background: #374151;
+            border-left: 1px solid #4b5563;
+            border-right: 1px solid #4b5563;
+            border-bottom: 1px solid #4b5563;
             border-top: none;
             border-radius: 0 0 8px 8px;
             font-family: 'JetBrains Mono', monospace;
@@ -475,9 +445,9 @@
             font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: #475569;
+            color: #e5e7eb;
             text-decoration: none;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
             transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
             position: relative;
             z-index: 1;
@@ -492,32 +462,10 @@
         /* Slides down when hovering on the case study tab, revealing the grey tab tucked behind the card */
         .pcard-case-study:hover {
             transform: translateY(14px) !important;
-            background: #cbd5e1;
-            border-color: #94a3b8;
-            color: #0f172a;
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
-        }
-
-        .pcard-case-study i.tab-icon {
-            font-size: 0.76rem;
-            color: #64748b;
-            transition: color 0.2s ease;
-        }
-
-        .pcard-case-study:hover i.tab-icon {
-            color: var(--ember);
-        }
-
-        .pcard-case-study i.tab-ext {
-            font-size: 0.60rem;
-            opacity: 0.65;
-            transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
-        }
-
-        .pcard-case-study:hover i.tab-ext {
-            opacity: 1;
-            transform: translate(2px, -2px);
-            color: var(--ember);
+            background: #1f2937;
+            border-color: #6b7280;
+            color: #ffffff;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
         }
     </style>
 </head>
@@ -528,20 +476,13 @@
 
         <header class="site-header">
             <div class="header-top">
-                <div class="brand-logo">ZQH<span>.</span>WEBPRO</div>
+                <div class="brand-logo">ZQHWEBPRO</div>
                 <a href="../2026/" class="back-btn">
-                    <i class="fa-solid fa-arrow-left"></i> Main Portfolio
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    <span>Main Portfolio</span>
                 </a>
             </div>
             <div class="header-line"></div>
-            <div class="header-meta-row">
-                <div class="header-sub-title">
-                    <i class="fa-solid fa-code"></i> Interactive Engineering &amp; Architecture Showcase
-                </div>
-                <div class="header-tech-badge">
-                    Focus: Algorithms &bull; Physics &bull; Browser APIs &bull; Clean Code
-                </div>
-            </div>
         </header>
 
         <div class="gallery">
@@ -550,10 +491,10 @@
             <div class="pcard-container">
                 <a href="./synth-rider/index.html" class="pcard">
                     <div class="pcard-body">
-                        <div class="pcard-category">
-                            <i class="fa-solid fa-gamepad"></i> 3D Canvas // Web Audio // Batch AJAX
+                        <div class="pcard-title">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <span>Synth Rider</span>
                         </div>
-                        <div class="pcard-title">Synth Rider</div>
                         <div class="pcard-tags">
                             <span class="tag">React 18</span>
                             <span class="tag">Canvas 3D Projection</span>
@@ -563,14 +504,12 @@
                         </div>
                         <div class="pcard-footer">
                             <span class="pcard-link-text">Launch Simulation</span>
-                            <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                            <span class="pcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3.5-8L3 4z"/><path d="M6.5 12H13"/></svg></span>
                         </div>
                     </div>
                 </a>
                 <a href="./synth-rider/case-study.html" target="_blank" rel="noopener noreferrer" class="pcard-case-study" title="Open Synth Rider Case Study in a new window">
-                    <i class="fa-solid fa-file-lines tab-icon"></i>
                     <span>Case Study</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square tab-ext"></i>
                 </a>
             </div>
 
@@ -578,10 +517,10 @@
             <div class="pcard-container">
                 <a href="./zodiac-fortune-board/index.html" class="pcard">
                     <div class="pcard-body">
-                        <div class="pcard-category">
-                            <i class="fa-solid fa-hand"></i> Computer Vision // WASM Neural Net
+                        <div class="pcard-title">
+                            <i class="fa-solid fa-hand"></i>
+                            <span>Zodiac Compass</span>
                         </div>
-                        <div class="pcard-title">Zodiac Compass</div>
                         <div class="pcard-tags">
                             <span class="tag">React 18</span>
                             <span class="tag">MediaPipe ML / WASM</span>
@@ -591,14 +530,12 @@
                         </div>
                         <div class="pcard-footer">
                             <span class="pcard-link-text">Launch Astrolabe</span>
-                            <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                            <span class="pcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3.5-8L3 4z"/><path d="M6.5 12H13"/></svg></span>
                         </div>
                     </div>
                 </a>
                 <a href="./zodiac-fortune-board/case-study.html" target="_blank" rel="noopener noreferrer" class="pcard-case-study" title="Open Zodiac Compass Case Study in a new window">
-                    <i class="fa-solid fa-file-lines tab-icon"></i>
                     <span>Case Study</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square tab-ext"></i>
                 </a>
             </div>
 
@@ -606,10 +543,10 @@
             <div class="pcard-container">
                 <a href="./pinball/index.html" class="pcard">
                     <div class="pcard-body">
-                        <div class="pcard-category">
-                            <i class="fa-solid fa-atom"></i> 2D Physics Engine // Vector Calculus
+                        <div class="pcard-title">
+                            <i class="fa-solid fa-atom"></i>
+                            <span>React Pixel Pinball</span>
                         </div>
-                        <div class="pcard-title">React Pixel Pinball</div>
                         <div class="pcard-tags">
                             <span class="tag">React 18</span>
                             <span class="tag">Canvas 2D API</span>
@@ -619,14 +556,12 @@
                         </div>
                         <div class="pcard-footer">
                             <span class="pcard-link-text">Play Pinball</span>
-                            <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                            <span class="pcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3.5-8L3 4z"/><path d="M6.5 12H13"/></svg></span>
                         </div>
                     </div>
                 </a>
                 <a href="./pinball/case-study.html" target="_blank" rel="noopener noreferrer" class="pcard-case-study" title="Open React Pixel Pinball Case Study in a new window">
-                    <i class="fa-solid fa-file-lines tab-icon"></i>
                     <span>Case Study</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square tab-ext"></i>
                 </a>
             </div>
 
@@ -634,10 +569,10 @@
             <div class="pcard-container">
                 <a href="./animated_landing_page/index.html" class="pcard">
                     <div class="pcard-body">
-                        <div class="pcard-category">
-                            <i class="fa-solid fa-compass-drafting"></i> Motion Engineering // Matrix 3D
+                        <div class="pcard-title">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                            <span>Motion Landing Page</span>
                         </div>
-                        <div class="pcard-title">Motion Landing Page</div>
                         <div class="pcard-tags">
                             <span class="tag">Vanilla JS</span>
                             <span class="tag">HTML5 Canvas 2D</span>
@@ -647,14 +582,12 @@
                         </div>
                         <div class="pcard-footer">
                             <span class="pcard-link-text">Explore Motion</span>
-                            <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                            <span class="pcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3.5-8L3 4z"/><path d="M6.5 12H13"/></svg></span>
                         </div>
                     </div>
                 </a>
                 <a href="./animated_landing_page/case-study.html" target="_blank" rel="noopener noreferrer" class="pcard-case-study" title="Open Motion Landing Page Case Study in a new window">
-                    <i class="fa-solid fa-file-lines tab-icon"></i>
                     <span>Case Study</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square tab-ext"></i>
                 </a>
             </div>
 
@@ -662,10 +595,10 @@
             <div class="pcard-container">
                 <a href="./python-calculator/index.html" class="pcard">
                     <div class="pcard-body">
-                        <div class="pcard-category">
-                            <i class="fa-solid fa-chess-knight"></i> Heuristic AI // Minimax Matrices
+                        <div class="pcard-title">
+                            <i class="fa-solid fa-chess-knight"></i>
+                            <span>Chess PyCalc</span>
                         </div>
-                        <div class="pcard-title">Chess PyCalc</div>
                         <div class="pcard-tags">
                             <span class="tag">Vanilla JS (ES6+)</span>
                             <span class="tag">Heuristic AI</span>
@@ -675,14 +608,12 @@
                         </div>
                         <div class="pcard-footer">
                             <span class="pcard-link-text">Calculate Delta</span>
-                            <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                            <span class="pcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3.5-8L3 4z"/><path d="M6.5 12H13"/></svg></span>
                         </div>
                     </div>
                 </a>
                 <a href="./python-calculator/case-study.html" target="_blank" rel="noopener noreferrer" class="pcard-case-study" title="Open Chess PyCalc Case Study in a new window">
-                    <i class="fa-solid fa-file-lines tab-icon"></i>
                     <span>Case Study</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square tab-ext"></i>
                 </a>
             </div>
 
@@ -690,10 +621,10 @@
             <div class="pcard-container">
                 <a href="./workout-mixer/index.html" class="pcard">
                     <div class="pcard-body">
-                        <div class="pcard-category">
-                            <i class="fa-solid fa-stopwatch"></i> High-Precision Timers // Web Audio
+                        <div class="pcard-title">
+                            <i class="fa-solid fa-stopwatch"></i>
+                            <span>Workout Mixer</span>
                         </div>
-                        <div class="pcard-title">Workout Mixer</div>
                         <div class="pcard-tags">
                             <span class="tag">JavaScript (ES6+)</span>
                             <span class="tag">Precision Delta Timer</span>
@@ -703,14 +634,12 @@
                         </div>
                         <div class="pcard-footer">
                             <span class="pcard-link-text">Launch Timer</span>
-                            <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                            <span class="pcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3.5-8L3 4z"/><path d="M6.5 12H13"/></svg></span>
                         </div>
                     </div>
                 </a>
                 <a href="./workout-mixer/case-study.html" target="_blank" rel="noopener noreferrer" class="pcard-case-study" title="Open Workout Mixer Case Study in a new window">
-                    <i class="fa-solid fa-file-lines tab-icon"></i>
                     <span>Case Study</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square tab-ext"></i>
                 </a>
             </div>
 
@@ -718,10 +647,10 @@
             <div class="pcard-container">
                 <a href="./survival-quiz/index.html" class="pcard">
                     <div class="pcard-body">
-                        <div class="pcard-category">
-                            <i class="fa-solid fa-terminal"></i> State Machine // Audio Synthesis
+                        <div class="pcard-title">
+                            <i class="fa-solid fa-terminal"></i>
+                            <span>Survival Quiz</span>
                         </div>
-                        <div class="pcard-title">Survival Quiz</div>
                         <div class="pcard-tags">
                             <span class="tag">JavaScript (ES6+)</span>
                             <span class="tag">Finite State Machine</span>
@@ -731,14 +660,12 @@
                         </div>
                         <div class="pcard-footer">
                             <span class="pcard-link-text">Enter Terminal</span>
-                            <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                            <span class="pcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3.5-8L3 4z"/><path d="M6.5 12H13"/></svg></span>
                         </div>
                     </div>
                 </a>
                 <a href="./survival-quiz/case-study.html" target="_blank" rel="noopener noreferrer" class="pcard-case-study" title="Open Survival Quiz Case Study in a new window">
-                    <i class="fa-solid fa-file-lines tab-icon"></i>
                     <span>Case Study</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square tab-ext"></i>
                 </a>
             </div>
 
@@ -746,10 +673,10 @@
             <div class="pcard-container">
                 <a href="./wacky-things-store/index.html" class="pcard">
                     <div class="pcard-body">
-                        <div class="pcard-category">
-                            <i class="fa-solid fa-server"></i> ASP.NET Core // C# // Entity Framework
+                        <div class="pcard-title">
+                            <i class="fa-solid fa-server"></i>
+                            <span>The Wacky Things Store</span>
                         </div>
-                        <div class="pcard-title">The Wacky Things Store</div>
                         <div class="pcard-tags">
                             <span class="tag">ASP.NET Core</span>
                             <span class="tag">C# 12</span>
@@ -759,14 +686,12 @@
                         </div>
                         <div class="pcard-footer">
                             <span class="pcard-link-text">View Architecture</span>
-                            <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                            <span class="pcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3.5-8L3 4z"/><path d="M6.5 12H13"/></svg></span>
                         </div>
                     </div>
                 </a>
                 <a href="./wacky-things-store/case-study.html" target="_blank" rel="noopener noreferrer" class="pcard-case-study" title="Open Wacky Things Store Case Study in a new window">
-                    <i class="fa-solid fa-file-lines tab-icon"></i>
                     <span>Case Study</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square tab-ext"></i>
                 </a>
             </div>
 
