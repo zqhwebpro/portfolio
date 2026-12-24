@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zach Heindel | Chess PyCalc — Piece-Square Table AI Engine & Live Evaluation</title>
+    <title>Zach Heindel | Chess PyCalc â€” Piece-Square Table AI Engine & Live Evaluation</title>
     <meta name="description" content="Piece-square table AI evaluation engine and live win-probability delta calculator built in Vanilla JS with interactive board analysis." />
     <meta name="keywords" content="Chess Engine, Chess PyCalc, Piece Square Tables, Win Probability Delta, Game Theory, AI Heuristics, Vanilla JS, Zach Heindel" />
     <meta name="author" content="Zach Heindel" />
@@ -12,10 +12,10 @@
 
     <!-- Open Graph / Social SEO -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Chess PyCalc — Piece-Square Table AI Engine & Evaluation" />
+    <meta property="og:title" content="Chess PyCalc â€” Piece-Square Table AI Engine & Evaluation" />
     <meta property="og:description" content="Piece-square table AI evaluation engine and live win-probability delta calculator built in Vanilla JS." />
     <meta property="og:url" content="https://zqhwebpro.github.io/portfolio/new_projects/python-calculator/" />
-    <meta property="og:site_name" content="ZQHWEBPRO" />
+    <meta property="og:site_name" content="Zach Heindel Portfolio" />
 
     <!-- JSON-LD AI SEO Structured Data -->
     <script type="application/ld+json">
@@ -660,7 +660,7 @@
 
             <!-- Brand (Clean Title Case, Subheadline Removed) -->
             <div class="flex items-center gap-3">
-                <span class="text-2xl text-salon-gold">♚</span>
+                <span class="text-2xl text-salon-gold">â™š</span>
                 <div>
                     <h1 class="font-bold text-base sm:text-lg text-salon-gold flex items-center gap-2 tracking-tight">
                         Chess PyCalc
@@ -717,11 +717,11 @@
                 <div class="flex items-center gap-2">
                     <span id="badMoveBanner"
                         class="hidden text-xs px-2 py-0.5 rounded bg-salon-woodMid text-salon-goldLight border border-salon-gold/40">
-                        ⚔️ Free Mode Active
+                        âš”ï¸ Free Mode Active
                     </span>
                     <div id="turnBadge"
                         class="font-bold text-xs px-2.5 py-1 rounded bg-[#17100C] text-salon-parchment border border-salon-border flex items-center gap-1.5">
-                        <span id="turnPieceIcon" class="text-salon-gold">♔</span>
+                        <span id="turnPieceIcon" class="text-salon-gold">â™”</span>
                         <span id="turnText">White to Move</span>
                     </div>
                 </div>
@@ -732,7 +732,7 @@
                 <!-- Top Player Side Strip -->
                 <div id="topPlayerSideStrip" class="player-side-strip flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                        <span id="topPlayerPieceIcon" class="text-base text-salon-gold">♚</span>
+                        <span id="topPlayerPieceIcon" class="text-base text-salon-gold">â™š</span>
                         <span id="topPlayerName" class="font-bold text-salon-parchment text-xs sm:text-sm">Black</span>
                         <span id="topPlayerType" class="text-[11px] text-[#A89582]">(Engine AI)</span>
                     </div>
@@ -749,7 +749,7 @@
                 <!-- Bottom Player Side Strip -->
                 <div id="bottomPlayerSideStrip" class="player-side-strip flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                        <span id="bottomPlayerPieceIcon" class="text-base text-salon-parchment">♔</span>
+                        <span id="bottomPlayerPieceIcon" class="text-base text-salon-parchment">â™”</span>
                         <span id="bottomPlayerName"
                             class="font-bold text-salon-parchment text-xs sm:text-sm">White</span>
                         <span id="bottomPlayerType" class="text-[11px] text-[#A89582]">(You)</span>
@@ -800,7 +800,7 @@
                         <button onclick="rerollPartyMode()"
                             class="btn-header py-1 px-2.5 text-[11px] bg-[#32231B] border-[#8B7355] text-salon-gold hover:border-salon-gold"
                             title="Re-roll randomized piece rules">
-                            <i class="fa-solid fa-dice text-salon-gold-muted"></i> Re-Roll 🎲
+                            <i class="fa-solid fa-dice text-salon-gold-muted"></i> Re-Roll ðŸŽ²
                         </button>
                         <button onclick="togglePartyMode()"
                             class="btn-header py-1 px-2.5 text-[11px] bg-[#140E0B] border-[#32231B] text-salon-gold-muted hover:text-salon-gold"
@@ -834,12 +834,12 @@
                 <!-- Percentages (Inline next to White and Black) -->
                 <div class="grid grid-cols-2 gap-2.5 bg-[#17100C] p-2.5 px-3 rounded-lg border border-salon-border">
                     <div class="flex items-center justify-between py-1 px-1.5">
-                        <span class="text-xs font-bold text-salon-gold flex items-center gap-1.5">♔ White</span>
+                        <span class="text-xs font-bold text-salon-gold flex items-center gap-1.5">â™” White</span>
                         <span id="whitePctLarge"
                             class="font-mono text-xs sm:text-sm font-bold text-salon-parchment bg-[#221813] px-2 py-0.5 rounded border border-salon-border">50.0%</span>
                     </div>
                     <div class="border-l border-salon-border flex items-center justify-between py-1 px-1.5 pl-3">
-                        <span class="text-xs font-bold text-[#A89582] flex items-center gap-1.5">♚ Black</span>
+                        <span class="text-xs font-bold text-[#A89582] flex items-center gap-1.5">â™š Black</span>
                         <span id="blackPctLarge"
                             class="font-mono text-xs sm:text-sm font-bold text-[#D0C0AE] bg-[#221813] px-2 py-0.5 rounded border border-salon-border">50.0%</span>
                     </div>
@@ -903,17 +903,17 @@
                         <!-- Populated dynamically via JS with candidate plans -->
                         <div class="candidate-card">
                             <span class="font-mono font-bold text-salon-gold text-xs">1. e4</span>
-                            <span class="text-[#D0C0AE] text-[14px]">King's Pawn Opening — Claims the center and
+                            <span class="text-[#D0C0AE] text-[14px]">King's Pawn Opening â€” Claims the center and
                                 liberates Queen and Bishop diagonals.</span>
                         </div>
                         <div class="candidate-card">
                             <span class="font-mono font-bold text-salon-gold text-xs">1. d4</span>
-                            <span class="text-[#D0C0AE] text-[14px]">Queen's Pawn Opening — Solid classical control over
+                            <span class="text-[#D0C0AE] text-[14px]">Queen's Pawn Opening â€” Solid classical control over
                                 e5 with protected central pawn.</span>
                         </div>
                         <div class="candidate-card">
                             <span class="font-mono font-bold text-salon-gold text-xs">1. Nf3</span>
-                            <span class="text-[#D0C0AE] text-[14px]">Zukertort Opening — Flexible development preventing
+                            <span class="text-[#D0C0AE] text-[14px]">Zukertort Opening â€” Flexible development preventing
                                 Black's early e5 push.</span>
                         </div>
                     </div>
@@ -934,7 +934,7 @@
             <!-- Modal Header -->
             <div class="flex items-center justify-between border-b border-salon-border pb-3.5 flex-shrink-0">
                 <div class="flex items-center gap-3">
-                    <span class="text-2xl text-salon-gold">📖</span>
+                    <span class="text-2xl text-salon-gold">ðŸ“–</span>
                     <div>
                         <h3 class="font-bold text-base sm:text-lg text-salon-parchment flex items-center gap-2">
                             Atlas
@@ -1080,18 +1080,18 @@
                             <p class="text-[11px] text-[#A89582]">Double-edged complications</p>
                         </div>
                         <div class="bg-[#17100C] p-2 rounded border border-salon-border text-center">
-                            <span class="font-mono font-bold text-salon-gold text-base block">□</span>
+                            <span class="font-mono font-bold text-salon-gold text-base block">â–¡</span>
                             <strong class="text-xs text-salon-parchment">Only Move</strong>
                             <p class="text-[11px] text-[#A89582]">Sole legal/surviving continuation</p>
                         </div>
                         <div class="bg-[#17100C] p-2 rounded border border-salon-border text-center">
-                            <span class="font-mono font-bold text-salon-gold text-base block">± / ∓</span>
-                            <strong class="text-xs text-salon-parchment">Clear + / −</strong>
+                            <span class="font-mono font-bold text-salon-gold text-base block">Â± / âˆ“</span>
+                            <strong class="text-xs text-salon-parchment">Clear + / âˆ’</strong>
                             <p class="text-[11px] text-[#A89582]">Noticeable advantage for White / Black</p>
                         </div>
                         <div class="bg-[#17100C] p-2 rounded border border-salon-border text-center">
                             <span class="font-mono font-bold text-salon-gold text-base block">+- / -+</span>
-                            <strong class="text-xs text-salon-parchment">Decisive + / −</strong>
+                            <strong class="text-xs text-salon-parchment">Decisive + / âˆ’</strong>
                             <p class="text-[11px] text-[#A89582]">Winning advantage for White / Black</p>
                         </div>
                     </div>
@@ -1815,9 +1815,9 @@
                 const remainingMoves = this.getAllLegalMoves(this.turn);
                 if (remainingMoves.length === 0) {
                     if (this.isInCheck(this.turn)) {
-                        this.gameResult = this.turn === 'w' ? 'Black Wins by Checkmate ♚' : 'White Wins by Checkmate ♔';
+                        this.gameResult = this.turn === 'w' ? 'Black Wins by Checkmate â™š' : 'White Wins by Checkmate â™”';
                     } else {
-                        this.gameResult = 'Stalemate — Drawn Game 🤝';
+                        this.gameResult = 'Stalemate â€” Drawn Game ðŸ¤';
                     }
                 }
 
@@ -2506,7 +2506,7 @@
             const topStatus = document.getElementById('topPlayerStatus');
 
             if (topStrip) {
-                topIcon.innerText = topColor === 'w' ? '♔' : '♚';
+                topIcon.innerText = topColor === 'w' ? 'â™”' : 'â™š';
                 topIcon.className = `text-base ${topColor === 'w' ? 'text-salon-parchment' : 'text-salon-gold'}`;
                 topName.innerText = topColor === 'w' ? 'White' : 'Black';
 
@@ -2535,7 +2535,7 @@
             const bottomStatus = document.getElementById('bottomPlayerStatus');
 
             if (bottomStrip) {
-                bottomIcon.innerText = bottomColor === 'w' ? '♔' : '♚';
+                bottomIcon.innerText = bottomColor === 'w' ? 'â™”' : 'â™š';
                 bottomIcon.className = `text-base ${bottomColor === 'w' ? 'text-salon-parchment' : 'text-salon-gold'}`;
                 bottomName.innerText = bottomColor === 'w' ? 'White' : 'Black';
 
@@ -2563,10 +2563,10 @@
 
             if (game.gameResult) {
                 turnText.innerText = game.gameResult;
-                turnIcon.innerText = '⚔️';
+                turnIcon.innerText = 'âš”ï¸';
                 turnBadge.className = 'font-bold text-xs px-2.5 py-1 rounded bg-[#3A141A] text-amber-200 border border-amber-800/80 flex items-center gap-1.5';
             } else {
-                turnIcon.innerText = game.turn === 'w' ? '♔' : '♚';
+                turnIcon.innerText = game.turn === 'w' ? 'â™”' : 'â™š';
                 turnText.innerText = game.turn === 'w' ? 'White to Move' : 'Black to Move';
                 turnBadge.className = 'font-bold text-xs px-2.5 py-1 rounded bg-[#17100C] text-salon-parchment border border-salon-border flex items-center gap-1.5';
             }
@@ -2939,7 +2939,7 @@
         let _rafWhite = null, _rafBlack = null, _rafCp = null;
 
         /**
-         * Animate a number from `from` → `to` over `duration` ms.
+         * Animate a number from `from` â†’ `to` over `duration` ms.
          * `decimals` controls decimal places, `prefix`/`suffix` wrap the text.
          * Calls `onUpdate(displayStr)` each frame, `onDone(finalValue)` when complete.
          */
@@ -3005,13 +3005,13 @@
             const commEl = document.getElementById('evalCommentary');
             const score = ev.score;
 
-            if (score > 4.0) commEl.innerText = '"Decisive White mastery — Black defenses are fractured."';
+            if (score > 4.0) commEl.innerText = '"Decisive White mastery â€” Black defenses are fractured."';
             else if (score > 1.5) commEl.innerText = '"Clear territorial advantage for White."';
             else if (score > 0.4) commEl.innerText = '"Slight initiative with White in the center."';
-            else if (score >= -0.4) commEl.innerText = '"Dynamic equilibrium — balanced contest."';
+            else if (score >= -0.4) commEl.innerText = '"Dynamic equilibrium â€” balanced contest."';
             else if (score >= -1.5) commEl.innerText = '"Black seizes harmonious counterplay."';
             else if (score >= -4.0) commEl.innerText = '"Clear positional command for Black."';
-            else commEl.innerText = '"Decisive Black command — White king in peril."';
+            else commEl.innerText = '"Decisive Black command â€” White king in peril."';
         }
 
         /**
@@ -3029,18 +3029,18 @@
                     "Try to push your center pawns (e4 or d4) to control the middle of the board. Next, bring out your knights and bishops, and castle early to keep your king safe!";
 
                 renderCandidateMoves([
-                    { move: "1. e4", desc: "King's Pawn — Opens paths for your Queen and Bishop to attack the middle." },
-                    { move: "1. d4", desc: "Queen's Pawn — Grabs the center with solid protection." },
-                    { move: "1. Nf3", desc: "Knight Move — Jumps toward the center and stops Black's pawn rush." }
+                    { move: "1. e4", desc: "King's Pawn â€” Opens paths for your Queen and Bishop to attack the middle." },
+                    { move: "1. d4", desc: "Queen's Pawn â€” Grabs the center with solid protection." },
+                    { move: "1. Nf3", desc: "Knight Move â€” Jumps toward the center and stops Black's pawn rush." }
                 ]);
             } else {
                 document.getElementById('tutorExplanation').innerText =
                     "Stake an early claim in the central squares (e4, d4, e5, d5), develop knights and bishops harmoniously, and prepare king fortification via castling.";
 
                 renderCandidateMoves([
-                    { move: "1. e4", desc: "King's Pawn Opening — Claims the center and liberates Queen and Bishop diagonals." },
-                    { move: "1. d4", desc: "Queen's Pawn Opening — Solid classical control over e5 with protected central pawn." },
-                    { move: "1. Nf3", desc: "Zukertort Opening — Flexible development preventing Black's early e5 push." }
+                    { move: "1. e4", desc: "King's Pawn Opening â€” Claims the center and liberates Queen and Bishop diagonals." },
+                    { move: "1. d4", desc: "Queen's Pawn Opening â€” Solid classical control over e5 with protected central pawn." },
+                    { move: "1. Nf3", desc: "Zukertort Opening â€” Flexible development preventing Black's early e5 push." }
                 ]);
             }
         }
@@ -3062,7 +3062,7 @@
 
             if (partyMode && partyMoveRules && partyMoveRules[ptype]) {
                 const rule = partyMoveRules[ptype];
-                title = `🎉 Party Move: ${rule.name} (${san})`;
+                title = `ðŸŽ‰ Party Move: ${rule.name} (${san})`;
                 explanation = `${rule.name} tactical movement executed (${rule.desc}). Evaluating new board geometry and dynamic threats under mutated chess rules.`;
             } else if (tutorLevel === 'simple') {
                 if (perspectiveDelta < -2.0) {
@@ -3286,7 +3286,7 @@
                 if (btn) btn.classList.add('btn-party-active');
                 if (banner) banner.classList.remove('hidden');
                 renderPartyRulesHUD();
-                triggerToast('🎉 Party Mode Activated! All piece types mutated with custom moves');
+                triggerToast('ðŸŽ‰ Party Mode Activated! All piece types mutated with custom moves');
             } else {
                 partyMoveRules = null;
                 if (btn) btn.classList.remove('btn-party-active');
@@ -3311,7 +3311,7 @@
             legalMovesForSelected = [];
             renderBoard();
             updateEvaluation();
-            triggerToast('🎲 Party Moves Re-Rolled! New abilities assigned to all pieces.');
+            triggerToast('ðŸŽ² Party Moves Re-Rolled! New abilities assigned to all pieces.');
         }
 
         function renderPartyRulesHUD() {
@@ -3319,12 +3319,12 @@
             if (!grid || !partyMoveRules) return;
 
             const pieceLabels = {
-                'P': { name: 'Pawns', symbol: '♙' },
-                'N': { name: 'Knights', symbol: '♘' },
-                'B': { name: 'Bishops', symbol: '♗' },
-                'R': { name: 'Rooks', symbol: '♖' },
-                'Q': { name: 'Queens', symbol: '♕' },
-                'K': { name: 'Kings', symbol: '♔' }
+                'P': { name: 'Pawns', symbol: 'â™™' },
+                'N': { name: 'Knights', symbol: 'â™˜' },
+                'B': { name: 'Bishops', symbol: 'â™—' },
+                'R': { name: 'Rooks', symbol: 'â™–' },
+                'Q': { name: 'Queens', symbol: 'â™•' },
+                'K': { name: 'Kings', symbol: 'â™”' }
             };
 
             grid.innerHTML = Object.entries(partyMoveRules).map(([type, rule]) => `
@@ -3452,7 +3452,7 @@
                 <div>
                     <div class="text-salon-goldLight font-bold text-[12px] uppercase tracking-wider mb-1">What the Win % Means</div>
                     <p class="text-[12px] leading-relaxed" style="color:rgba(245,239,230,0.72);">
-                        The gauge uses <strong class="text-salon-gold">Piece-Square Table (PST) heuristics</strong> — it scores each piece by its current board position value. A reading of <span class="text-salon-gold">60%</span> means your material and positioning are measurably stronger right now. Think of it as <em>positional momentum</em>, not a match guarantee.
+                        The gauge uses <strong class="text-salon-gold">Piece-Square Table (PST) heuristics</strong> â€” it scores each piece by its current board position value. A reading of <span class="text-salon-gold">60%</span> means your material and positioning are measurably stronger right now. Think of it as <em>positional momentum</em>, not a match guarantee.
                     </p>
                 </div>
             </div>
@@ -3478,7 +3478,7 @@
                 <div>
                     <div class="text-salon-goldLight font-bold text-[12px] uppercase tracking-wider mb-1">Watch Your Opponent's Intentions</div>
                     <p class="text-[12px] leading-relaxed" style="color:rgba(245,239,230,0.72);">
-                        The engine evaluates <em>your</em> position — it cannot fully anticipate your opponent's best reply. If your gauge spikes after a move, ask: <strong class="text-salon-gold">did they blunder, or are they baiting you?</strong> A probability jump doesn't mean you're safe. Always confirm there's no hidden discovered attack, pin, or fork lurking before you commit.
+                        The engine evaluates <em>your</em> position â€” it cannot fully anticipate your opponent's best reply. If your gauge spikes after a move, ask: <strong class="text-salon-gold">did they blunder, or are they baiting you?</strong> A probability jump doesn't mean you're safe. Always confirm there's no hidden discovered attack, pin, or fork lurking before you commit.
                     </p>
                 </div>
             </div>
