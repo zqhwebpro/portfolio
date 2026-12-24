@@ -208,12 +208,13 @@
             background: linear-gradient(90deg, rgba(245, 166, 35, 0.4) 0%, rgba(255, 107, 26, 0.2) 50%, rgba(255, 255, 255, 0.05) 100%);
         }
 
-        .back-btn {
+        .back-btn,
+        .btn-zheindel {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.38rem;
             font-family: inherit;
-            font-size: 0.72rem;
+            font-size: 0.62rem;
             font-weight: 600;
             letter-spacing: 0.02em;
             text-transform: none;
@@ -221,7 +222,7 @@
             color: var(--amber);
             text-decoration: none;
             border: 1px solid rgba(245, 166, 35, 0.18);
-            padding: 0.48rem 1rem;
+            padding: 0.36rem 0.78rem;
             background: rgba(66, 48, 16, 0.92);
             border-radius: 9999px;
             backdrop-filter: blur(6px);
@@ -230,13 +231,22 @@
             white-space: nowrap;
         }
 
-        .back-btn svg {
-            width: 13px;
-            height: 13px;
+        .btn-zheindel {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            z-index: 9999;
+        }
+
+        .back-btn svg,
+        .btn-zheindel svg {
+            width: 11px;
+            height: 11px;
             flex-shrink: 0;
         }
 
-        .back-btn:hover {
+        .back-btn:hover,
+        .btn-zheindel:hover {
             color: #FFBE55;
             border-color: rgba(245, 166, 35, 0.45);
             background: rgba(94, 68, 22, 0.96);
@@ -376,54 +386,36 @@
         .pcard-footer {
             display: flex;
             align-items: center;
-            justify-content: space-between;
             padding-top: 14px;
             border-top: 1px solid #f1f5f9;
             margin-top: auto;
         }
 
         .pcard-link-text {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.74rem;
             font-weight: 800;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
-            color: var(--card-text-head);
-            transition: color 0.2s ease;
+            color: #ffffff;
+            background: #0f172a;
+            border: 1px solid #0f172a;
+            border-radius: 7px;
+            padding: 9px 14px;
+            width: 100%;
+            text-align: center;
+            justify-content: center;
+            transition: all 0.2s ease;
             display: flex;
             align-items: center;
-            gap: 6px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
         }
 
         .pcard:hover .pcard-link-text {
-            color: #000000;
-        }
-
-        .pcard-arrow {
-            width: 30px;
-            height: 30px;
-            border-radius: 9999px;
-            border: 1px solid rgba(245, 166, 35, 0.22);
-            background: rgba(66, 48, 16, 0.92);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--amber);
-            transition: all 0.2s ease-in-out;
-            flex-shrink: 0;
-        }
-
-        .pcard-arrow svg {
-            width: 13px;
-            height: 13px;
-        }
-
-        .pcard:hover .pcard-arrow {
-            border-color: rgba(245, 166, 35, 0.5);
-            background: rgba(94, 68, 22, 0.96);
-            color: #FFBE55;
-            transform: translateX(4px);
-            box-shadow: 0 0 14px rgba(245, 166, 35, 0.35);
+            background: #000000;
+            border-color: var(--amber);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28);
         }
 
         /* ── Case Study Box (Beneath Card, Attached, Smaller, Slides Down on Hover) ── */
@@ -433,7 +425,7 @@
             justify-content: center;
             width: 84%;
             margin-top: -30px;
-            padding: 37px 14px 8px;
+            padding: 37px 12px 7px;
             background: rgba(66, 48, 16, 0.92);
             border-left: 1px solid rgba(245, 166, 35, 0.22);
             border-right: 1px solid rgba(245, 166, 35, 0.22);
@@ -441,7 +433,7 @@
             border-top: none;
             border-radius: 0 0 14px 14px;
             font-family: inherit;
-            font-size: 0.72rem;
+            font-size: 0.62rem;
             font-weight: 600;
             letter-spacing: 0.02em;
             text-transform: none;
@@ -506,7 +498,6 @@
                         </div>
                         <div class="pcard-footer">
                             <span class="pcard-link-text">Launch Simulation</span>
-                            <span class="pcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3.5-8L3 4z"/><path d="M6.5 12H13"/></svg></span>
                         </div>
                     </div>
                 </a>
@@ -532,7 +523,6 @@
                         </div>
                         <div class="pcard-footer">
                             <span class="pcard-link-text">Launch Astrolabe</span>
-                            <span class="pcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3.5-8L3 4z"/><path d="M6.5 12H13"/></svg></span>
                         </div>
                     </div>
                 </a>
@@ -558,7 +548,6 @@
                         </div>
                         <div class="pcard-footer">
                             <span class="pcard-link-text">Play Pinball</span>
-                            <span class="pcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3.5-8L3 4z"/><path d="M6.5 12H13"/></svg></span>
                         </div>
                     </div>
                 </a>
@@ -584,7 +573,6 @@
                         </div>
                         <div class="pcard-footer">
                             <span class="pcard-link-text">Explore Motion</span>
-                            <span class="pcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3.5-8L3 4z"/><path d="M6.5 12H13"/></svg></span>
                         </div>
                     </div>
                 </a>
@@ -610,7 +598,6 @@
                         </div>
                         <div class="pcard-footer">
                             <span class="pcard-link-text">Calculate Delta</span>
-                            <span class="pcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3.5-8L3 4z"/><path d="M6.5 12H13"/></svg></span>
                         </div>
                     </div>
                 </a>
@@ -636,7 +623,6 @@
                         </div>
                         <div class="pcard-footer">
                             <span class="pcard-link-text">Launch Timer</span>
-                            <span class="pcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3.5-8L3 4z"/><path d="M6.5 12H13"/></svg></span>
                         </div>
                     </div>
                 </a>
@@ -662,7 +648,6 @@
                         </div>
                         <div class="pcard-footer">
                             <span class="pcard-link-text">Enter Terminal</span>
-                            <span class="pcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3.5-8L3 4z"/><path d="M6.5 12H13"/></svg></span>
                         </div>
                     </div>
                 </a>
@@ -688,7 +673,6 @@
                         </div>
                         <div class="pcard-footer">
                             <span class="pcard-link-text">View Architecture</span>
-                            <span class="pcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 8-18 8 3.5-8L3 4z"/><path d="M6.5 12H13"/></svg></span>
                         </div>
                     </div>
                 </a>
@@ -699,6 +683,11 @@
 
         </div>
     </div>
+
+    <a href="https://www.zheindel.com/" target="_blank" rel="noopener noreferrer" class="btn-zheindel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>zheindel.com</span>
+    </a>
 </body>
 
 </html>
