@@ -339,7 +339,7 @@
         }
 
         .pcard:hover .pcard-title {
-            color: #b45309;
+            color: #000000;
         }
 
         /* Clean Borderless Web Tech Stack Labels */
@@ -388,7 +388,7 @@
             font-weight: 800;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: #d97706;
+            color: var(--card-text-head);
             transition: color 0.2s ease;
             display: flex;
             align-items: center;
@@ -396,7 +396,7 @@
         }
 
         .pcard:hover .pcard-link-text {
-            color: var(--ember);
+            color: #000000;
         }
 
         .pcard-arrow {
@@ -433,21 +433,23 @@
             justify-content: center;
             width: 84%;
             margin-top: -30px;
-            padding: 37px 12px 7px;
-            background: #374151;
-            border-left: 1px solid #4b5563;
-            border-right: 1px solid #4b5563;
-            border-bottom: 1px solid #4b5563;
+            padding: 37px 14px 8px;
+            background: rgba(66, 48, 16, 0.92);
+            border-left: 1px solid rgba(245, 166, 35, 0.22);
+            border-right: 1px solid rgba(245, 166, 35, 0.22);
+            border-bottom: 1px solid rgba(245, 166, 35, 0.22);
             border-top: none;
-            border-radius: 0 0 8px 8px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.70rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #e5e7eb;
+            border-radius: 0 0 14px 14px;
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-transform: none;
+            line-height: 1;
+            color: var(--amber);
             text-decoration: none;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
             transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
             position: relative;
             z-index: 1;
@@ -459,13 +461,13 @@
             transform: translateY(-5px);
         }
 
-        /* Slides down when hovering on the case study tab, revealing the grey tab tucked behind the card */
+        /* Slides down when hovering on the case study tab, revealing the tab tucked behind the card */
         .pcard-case-study:hover {
             transform: translateY(14px) !important;
-            background: #1f2937;
-            border-color: #6b7280;
-            color: #ffffff;
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+            background: rgba(94, 68, 22, 0.96);
+            border-color: rgba(245, 166, 35, 0.45);
+            color: #FFBE55;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), 0 0 16px rgba(245, 166, 35, 0.28);
         }
     </style>
 </head>
