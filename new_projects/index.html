@@ -324,13 +324,23 @@
             position: relative;
             z-index: 2;
             cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
         }
 
-        .pcard:hover {
+        .pcard:hover,
+        .pcard:focus-visible,
+        .pcard.is-previewing {
             transform: translateY(-5px);
             border-top-color: var(--ember);
             border-color: #cbd5e1;
             box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(245, 166, 35, 0.22);
+            outline: none;
+        }
+
+        .pcard:focus-visible {
+            box-shadow: 0 0 0 2px var(--amber), 0 18px 40px rgba(0, 0, 0, 0.65);
         }
 
         /* Card body */
@@ -424,11 +434,307 @@
             box-shadow: 0 2px 8px rgba(255, 107, 26, 0.28);
         }
 
-        .pcard:hover .pcard-link-text {
+        .pcard:hover .pcard-link-text,
+        .pcard:focus-visible .pcard-link-text,
+        .pcard.is-previewing .pcard-link-text {
             background: #000000;
             border-color: #000000;
             color: #ffffff;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ── Responsive Live-Preview Stage (Beneath Grid on Desktop & Tablet) ── */
+        .preview-stage-wrap {
+            width: 100%;
+            margin-top: 28px;
+        }
+
+        .preview-box {
+            width: 100%;
+            background: rgba(12, 12, 15, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-top: 4px solid var(--amber);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+            transition: border-color 0.24s ease, box-shadow 0.24s ease;
+        }
+
+        .preview-box.is-active {
+            border-top-color: var(--ember);
+            border-color: rgba(245, 166, 35, 0.35);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72), 0 0 28px rgba(245, 166, 35, 0.16);
+        }
+
+        .preview-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 18px;
+            min-height: 48px;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .preview-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .preview-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .preview-box.is-active .preview-dot,
+        .preview-overlay.is-open .preview-dot {
+            background: var(--ember);
+            box-shadow: 0 0 10px rgba(255, 107, 26, 0.8);
+        }
+
+        .preview-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .preview-subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            color: var(--text-dim);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .preview-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 9999px;
+            padding: 4px 10px;
+            flex-shrink: 0;
+            transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .preview-box.is-active .preview-badge,
+        .preview-overlay.is-open .preview-badge {
+            color: var(--amber);
+            background: rgba(245, 166, 35, 0.12);
+            border-color: rgba(245, 166, 35, 0.35);
+        }
+
+        /* Zero-CLS Reserved 16:9 Media Viewport */
+        .preview-viewport {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(245, 166, 35, 0.06) 0%, transparent 62%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                #070709;
+            background-size: 100% 100%, 40px 40px, 40px 40px, 100% 100%;
+            overflow: hidden;
+        }
+
+        .preview-empty {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 24px;
+            text-align: center;
+            color: var(--text-dim);
+            opacity: 1;
+            transition: opacity 0.22s ease;
+            pointer-events: none;
+        }
+
+        .preview-box.is-active .preview-empty {
+            opacity: 0;
+        }
+
+        .preview-empty-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(245, 166, 35, 0.09);
+            border: 1px solid rgba(245, 166, 35, 0.25);
+            color: var(--amber);
+            font-size: 1.05rem;
+        }
+
+        .preview-empty-heading {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .preview-empty-hint {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            max-width: 460px;
+            line-height: 1.5;
+        }
+
+        .hint-touch {
+            display: none;
+        }
+
+        @media (hover: none), (pointer: coarse) {
+            .hint-desktop {
+                display: none;
+            }
+
+            .hint-touch {
+                display: inline;
+            }
+        }
+
+        .preview-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            opacity: 0;
+            transition: opacity 0.22s ease;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-user-drag: none;
+        }
+
+        .preview-img.is-visible {
+            opacity: 1;
+        }
+
+        /* Subtle mobile-only instruction note above grid (zero height impact on desktop/tablet) */
+        .mobile-hold-note {
+            display: none;
+            margin-bottom: 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text-dim);
+            text-align: center;
+        }
+
+        .mobile-hold-note span {
+            color: var(--amber);
+            font-weight: 700;
+        }
+
+        /* Mobile (< 768px): Hide inline box; use full-screen press-and-hold overlay */
+        @media (max-width: 767px) {
+            .preview-stage-wrap {
+                display: none;
+            }
+
+            .mobile-hold-note {
+                display: block;
+            }
+
+            .preview-subtitle {
+                display: none;
+            }
+        }
+
+        /* ── Mobile Full-Screen Press-and-Hold Preview Overlay ── */
+        .preview-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(0, 0, 0, 0.90);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.18s ease, visibility 0.18s ease;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        .preview-overlay.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .preview-overlay-card {
+            width: 100%;
+            max-width: 680px;
+            background: #0c0c0f;
+            border: 1px solid rgba(245, 166, 35, 0.38);
+            border-top: 4px solid var(--ember);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(245, 166, 35, 0.2);
+            transform: scale(0.97);
+            transition: transform 0.18s ease;
+        }
+
+        .preview-overlay.is-open .preview-overlay-card {
+            transform: scale(1);
+        }
+
+        .preview-overlay-hint {
+            padding: 9px 14px;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.64rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            background: rgba(255, 255, 255, 0.03);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pcard,
+            .preview-box,
+            .preview-dot,
+            .preview-badge,
+            .preview-empty,
+            .preview-img,
+            .preview-overlay,
+            .preview-overlay-card {
+                transition: none !important;
+                animation: none !important;
+                transform: none !important;
+            }
         }
     </style>
 </head>
@@ -451,11 +757,16 @@
             <div class="header-line"></div>
         </header>
 
-        <div class="gallery">
+        <p class="mobile-hold-note"><span>Tip:</span> Press &amp; hold any card to preview &bull; Tap button to launch</p>
+
+        <div class="gallery" id="projects-gallery">
 
             <!-- 01 Synth Rider -->
             <div class="pcard-container">
-                <a href="./synth-rider/index.html" class="pcard">
+                <a href="./synth-rider/index.html" class="pcard"
+                    data-preview-src="./previews/synth-rider.webp"
+                    data-preview-title="Synth Rider"
+                    data-preview-sub="3D Perspective Highway &amp; Web Audio Synthesizer">
                     <div class="pcard-body">
                         <div class="pcard-title">
                             <i class="fa-solid fa-gamepad"></i>
@@ -477,7 +788,10 @@
 
             <!-- 02 Zodiac Compass -->
             <div class="pcard-container">
-                <a href="./zodiac-fortune-board/index.html" class="pcard">
+                <a href="./zodiac-fortune-board/index.html" class="pcard"
+                    data-preview-src="./previews/zodiac-compass.webp"
+                    data-preview-title="Zodiac Compass"
+                    data-preview-sub="MediaPipe WASM Hand Tracking &amp; Celestial Astrolabe">
                     <div class="pcard-body">
                         <div class="pcard-title">
                             <i class="fa-solid fa-hand"></i>
@@ -499,7 +813,10 @@
 
             <!-- 03 React Pixel Pinball -->
             <div class="pcard-container">
-                <a href="./pinball/index.html" class="pcard">
+                <a href="./pinball/index.html" class="pcard"
+                    data-preview-src="./previews/pixel-pinball.webp"
+                    data-preview-title="React Pixel Pinball"
+                    data-preview-sub="Custom 2D Vector Physics &amp; Canvas Arcade Engine">
                     <div class="pcard-body">
                         <div class="pcard-title">
                             <i class="fa-solid fa-atom"></i>
@@ -521,7 +838,10 @@
 
             <!-- 04 Motion Landing Page -->
             <div class="pcard-container">
-                <a href="./animated_landing_page/index.html" class="pcard">
+                <a href="./animated_landing_page/index.html" class="pcard"
+                    data-preview-src="./previews/motion-landing-page.webp"
+                    data-preview-title="Motion Landing Page"
+                    data-preview-sub="CSS 3D Matrix Transforms &amp; Starfield Parallax">
                     <div class="pcard-body">
                         <div class="pcard-title">
                             <i class="fa-solid fa-compass-drafting"></i>
@@ -543,7 +863,10 @@
 
             <!-- 05 Chess PyCalc -->
             <div class="pcard-container">
-                <a href="./python-calculator/index.html" class="pcard">
+                <a href="./python-calculator/index.html" class="pcard"
+                    data-preview-src="./previews/chess-pycalc.webp"
+                    data-preview-title="Chess PyCalc"
+                    data-preview-sub="Heuristic Evaluation Matrices &amp; Win Probability Calculus">
                     <div class="pcard-body">
                         <div class="pcard-title">
                             <i class="fa-solid fa-chess-knight"></i>
@@ -565,7 +888,10 @@
 
             <!-- 06 Workout Mixer -->
             <div class="pcard-container">
-                <a href="./workout-mixer/index.html" class="pcard">
+                <a href="./workout-mixer/index.html" class="pcard"
+                    data-preview-src="./previews/workout-mixer.webp"
+                    data-preview-title="Workout Mixer"
+                    data-preview-sub="Procedural Circuit Builder &amp; Zero-Drift Delta Timer">
                     <div class="pcard-body">
                         <div class="pcard-title">
                             <i class="fa-solid fa-stopwatch"></i>
@@ -587,7 +913,10 @@
 
             <!-- 07 Survival Quiz -->
             <div class="pcard-container">
-                <a href="./survival-quiz/index.html" class="pcard">
+                <a href="./survival-quiz/index.html" class="pcard"
+                    data-preview-src="./previews/survival-quiz.webp"
+                    data-preview-title="Survival Quiz"
+                    data-preview-sub="CRT Bunker Terminal &amp; Deterministic State Machine">
                     <div class="pcard-body">
                         <div class="pcard-title">
                             <i class="fa-solid fa-terminal"></i>
@@ -609,7 +938,10 @@
 
             <!-- 08 The Wacky Things Store -->
             <div class="pcard-container">
-                <a href="./wacky-things-store/index.html" class="pcard">
+                <a href="./wacky-things-store/index.html" class="pcard"
+                    data-preview-src="./previews/wacky-things-store.webp"
+                    data-preview-title="The Wacky Things Store"
+                    data-preview-sub="Full-Stack ASP.NET Core MVC &amp; Entity Framework Storefront">
                     <div class="pcard-body">
                         <div class="pcard-title">
                             <i class="fa-solid fa-server"></i>
@@ -630,12 +962,327 @@
             </div>
 
         </div>
+
+        <!-- Shared Responsive Live-Preview Stage (Desktop Hover/Focus & Tablet Press-and-Hold) -->
+        <section class="preview-stage-wrap" id="preview-stage" aria-label="Project Preview" aria-live="polite">
+            <div class="preview-box" id="preview-box">
+                <div class="preview-bar">
+                    <div class="preview-bar-left">
+                        <span class="preview-dot" aria-hidden="true"></span>
+                        <span class="preview-title" id="preview-title">Project Preview</span>
+                        <span class="preview-subtitle" id="preview-subtitle"></span>
+                    </div>
+                    <span class="preview-badge" id="preview-badge">Standby</span>
+                </div>
+                <div class="preview-viewport">
+                    <div class="preview-empty" id="preview-empty">
+                        <div class="preview-empty-icon" aria-hidden="true">
+                            <i class="fa-solid fa-desktop"></i>
+                        </div>
+                        <div class="preview-empty-heading">Interactive Project Preview</div>
+                        <div class="preview-empty-hint">
+                            <span class="hint-desktop">Hover or focus any project card above to inspect a live preview. Click any card to launch the app.</span>
+                            <span class="hint-touch">Press and hold any project card above to preview. Tap a card to launch the app.</span>
+                        </div>
+                    </div>
+                    <img id="preview-img" class="preview-img" alt="" loading="lazy" decoding="async" />
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Mobile (< 768px) Full-Screen Press-and-Hold Preview Overlay -->
+    <div class="preview-overlay" id="preview-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="overlay-title">
+        <div class="preview-overlay-card">
+            <div class="preview-bar">
+                <div class="preview-bar-left">
+                    <span class="preview-dot" aria-hidden="true"></span>
+                    <span class="preview-title" id="overlay-title">Project Preview</span>
+                </div>
+                <span class="preview-badge">Preview</span>
+            </div>
+            <div class="preview-viewport">
+                <img id="overlay-img" class="preview-img" alt="" loading="lazy" decoding="async" />
+            </div>
+            <div class="preview-overlay-hint">Release finger to close</div>
+        </div>
     </div>
 
     <a href="https://www.zheindel.com/" target="_blank" rel="noopener noreferrer" class="btn-zheindel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         <span>zheindel.com</span>
     </a>
+
+    <script>
+        (function () {
+            const gallery = document.getElementById('projects-gallery');
+            const cards = Array.from(document.querySelectorAll('.pcard[data-preview-src]'));
+            const previewBox = document.getElementById('preview-box');
+            const previewTitle = document.getElementById('preview-title');
+            const previewSubtitle = document.getElementById('preview-subtitle');
+            const previewBadge = document.getElementById('preview-badge');
+            const previewImg = document.getElementById('preview-img');
+
+            const overlay = document.getElementById('preview-overlay');
+            const overlayTitle = document.getElementById('overlay-title');
+            const overlayImg = document.getElementById('overlay-img');
+
+            if (!gallery || !cards.length || !previewBox || !previewImg) return;
+
+            const HOLD_DELAY_MS = 180;
+            const MOVE_CANCEL_PX = 10;
+
+            const fineHoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+            const mobileQuery = window.matchMedia('(max-width: 767px)');
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+            // In-memory cache of loaded WebP preview images (lazy-populated on first view)
+            const imageCache = new Map();
+
+            let activeCard = null;
+            let activeMode = null; // 'hover' | 'focus' | 'hold-inline' | 'hold-overlay'
+            let requestToken = 0;
+
+            // Touch press-and-hold state
+            let holdTimer = null;
+            let holdPointerId = null;
+            let holdStartX = 0;
+            let holdStartY = 0;
+            let holdCandidateCard = null;
+            let suppressClickUntil = 0;
+
+            function loadCachedImage(src) {
+                if (imageCache.has(src)) {
+                    return imageCache.get(src);
+                }
+                const entry = { loaded: false, promise: null };
+                entry.promise = new Promise((resolve) => {
+                    const img = new Image();
+                    img.decoding = 'async';
+                    img.onload = () => {
+                        entry.loaded = true;
+                        resolve(src);
+                    };
+                    img.onerror = () => resolve(null);
+                    img.src = src;
+                });
+                imageCache.set(src, entry);
+                return entry;
+            }
+
+            function setCardHighlight(card) {
+                cards.forEach((c) => c.classList.toggle('is-previewing', c === card));
+            }
+
+            function renderInlinePreview(card) {
+                const src = card.dataset.previewSrc;
+                const title = card.dataset.previewTitle || 'Project Preview';
+                const sub = card.dataset.previewSub || '';
+                const token = ++requestToken;
+
+                previewTitle.textContent = title;
+                previewSubtitle.textContent = sub ? '// ' + sub : '';
+                previewBadge.textContent = 'Previewing';
+                previewBox.classList.add('is-active');
+                setCardHighlight(card);
+
+                const cached = loadCachedImage(src);
+                if (cached.loaded) {
+                    if (previewImg.getAttribute('src') !== src) {
+                        previewImg.src = src;
+                    }
+                    previewImg.alt = title + ' preview screenshot';
+                    previewImg.classList.add('is-visible');
+                    return;
+                }
+
+                previewImg.classList.remove('is-visible');
+                cached.promise.then((resolvedSrc) => {
+                    if (token !== requestToken || !resolvedSrc || activeCard !== card) return;
+                    previewImg.src = resolvedSrc;
+                    previewImg.alt = title + ' preview screenshot';
+                    if (reducedMotionQuery.matches) {
+                        previewImg.classList.add('is-visible');
+                    } else {
+                        requestAnimationFrame(() => previewImg.classList.add('is-visible'));
+                    }
+                });
+            }
+
+            function renderMobileOverlay(card) {
+                const src = card.dataset.previewSrc;
+                const title = card.dataset.previewTitle || 'Project Preview';
+                const token = ++requestToken;
+
+                overlayTitle.textContent = title;
+                overlay.setAttribute('aria-hidden', 'false');
+                overlay.classList.add('is-open');
+                setCardHighlight(card);
+
+                const cached = loadCachedImage(src);
+                if (cached.loaded) {
+                    if (overlayImg.getAttribute('src') !== src) {
+                        overlayImg.src = src;
+                    }
+                    overlayImg.alt = title + ' preview screenshot';
+                    overlayImg.classList.add('is-visible');
+                    return;
+                }
+
+                overlayImg.classList.remove('is-visible');
+                cached.promise.then((resolvedSrc) => {
+                    if (token !== requestToken || !resolvedSrc || activeCard !== card) return;
+                    overlayImg.src = resolvedSrc;
+                    overlayImg.alt = title + ' preview screenshot';
+                    overlayImg.classList.add('is-visible');
+                });
+            }
+
+            function clearPreview() {
+                requestToken++;
+                activeCard = null;
+                activeMode = null;
+                setCardHighlight(null);
+
+                previewBox.classList.remove('is-active');
+                previewImg.classList.remove('is-visible');
+                previewTitle.textContent = 'Project Preview';
+                previewSubtitle.textContent = '';
+                previewBadge.textContent = 'Standby';
+
+                overlay.classList.remove('is-open');
+                overlay.setAttribute('aria-hidden', 'true');
+                overlayImg.classList.remove('is-visible');
+            }
+
+            function cancelPendingHold() {
+                if (holdTimer !== null) {
+                    clearTimeout(holdTimer);
+                    holdTimer = null;
+                }
+                holdPointerId = null;
+                holdCandidateCard = null;
+            }
+
+            function cancelTouchPreview() {
+                cancelPendingHold();
+                if (activeMode === 'hold-inline' || activeMode === 'hold-overlay') {
+                    suppressClickUntil = Date.now() + 450;
+                    clearPreview();
+                }
+            }
+
+            // Card interactions
+            cards.forEach((card) => {
+                // Desktop hover (fine pointer)
+                card.addEventListener('pointerenter', (e) => {
+                    if (e.pointerType === 'touch' || !fineHoverQuery.matches) return;
+                    activeCard = card;
+                    activeMode = 'hover';
+                    renderInlinePreview(card);
+                });
+
+                // Keyboard focus accessibility (desktop & tablet inline box)
+                card.addEventListener('focusin', () => {
+                    if (mobileQuery.matches) return;
+                    activeCard = card;
+                    activeMode = 'focus';
+                    renderInlinePreview(card);
+                });
+
+                // Touch press-and-hold (tablet inline box & mobile full-screen overlay)
+                card.addEventListener('pointerdown', (e) => {
+                    if (e.pointerType !== 'touch') return;
+                    cancelPendingHold();
+                    holdPointerId = e.pointerId;
+                    holdStartX = e.clientX;
+                    holdStartY = e.clientY;
+                    holdCandidateCard = card;
+
+                    holdTimer = setTimeout(() => {
+                        holdTimer = null;
+                        if (holdCandidateCard !== card) return;
+                        suppressClickUntil = Date.now() + 600;
+                        activeCard = card;
+                        if (mobileQuery.matches) {
+                            activeMode = 'hold-overlay';
+                            renderMobileOverlay(card);
+                        } else {
+                            activeMode = 'hold-inline';
+                            renderInlinePreview(card);
+                        }
+                    }, HOLD_DELAY_MS);
+                });
+
+                // Prevent native long-press menu on touch devices
+                card.addEventListener('contextmenu', (e) => {
+                    if (!fineHoverQuery.matches || activeMode === 'hold-inline' || activeMode === 'hold-overlay' || holdTimer !== null) {
+                        e.preventDefault();
+                    }
+                });
+
+                // Suppress trailing click ONLY when a press-and-hold preview actually triggered
+                card.addEventListener('click', (e) => {
+                    if (Date.now() < suppressClickUntil) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+                });
+            });
+
+            // Desktop hover leave across gallery (prevents flicker moving between sibling cards)
+            gallery.addEventListener('pointerleave', (e) => {
+                if (e.pointerType === 'touch') return;
+                if (activeMode === 'hover') {
+                    clearPreview();
+                }
+            });
+
+            // Keyboard focusout across gallery
+            gallery.addEventListener('focusout', () => {
+                if (activeMode !== 'focus') return;
+                requestAnimationFrame(() => {
+                    if (!gallery.contains(document.activeElement) && activeMode === 'focus') {
+                        clearPreview();
+                    }
+                });
+            });
+
+            // Cancel pending hold if user begins scrolling/swiping
+            window.addEventListener('pointermove', (e) => {
+                if (holdTimer === null || e.pointerId !== holdPointerId) return;
+                const dx = e.clientX - holdStartX;
+                const dy = e.clientY - holdStartY;
+                if (Math.hypot(dx, dy) > MOVE_CANCEL_PX) {
+                    cancelPendingHold();
+                }
+            }, { passive: true });
+
+            // Guarantee previews never get stuck on release, cancel, scroll, tab switch, or Escape
+            window.addEventListener('pointerup', cancelTouchPreview, { passive: true });
+            window.addEventListener('pointercancel', cancelTouchPreview, { passive: true });
+            window.addEventListener('touchend', cancelTouchPreview, { passive: true });
+            window.addEventListener('touchcancel', cancelTouchPreview, { passive: true });
+            window.addEventListener('scroll', cancelTouchPreview, { passive: true, capture: true });
+            window.addEventListener('blur', () => {
+                cancelPendingHold();
+                clearPreview();
+            });
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    cancelPendingHold();
+                    clearPreview();
+                }
+            });
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    cancelPendingHold();
+                    clearPreview();
+                }
+            });
+            overlay.addEventListener('contextmenu', (e) => e.preventDefault());
+        })();
+    </script>
 </body>
 
 </html>
