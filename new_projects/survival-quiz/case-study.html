@@ -42,7 +42,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="../case-study-branded.css?v=20261224" />
+    <link rel="stylesheet" href="../case-study-branded.css?v=20261225" />
 </head>
 
 <body>
@@ -67,9 +67,6 @@
                 <div class="header-sub-title">
                     <i class="fa-solid fa-terminal"></i> Case Study // State Machine &amp; Audio DSP
                 </div>
-                <div class="header-tech-badge">
-                    Zach Heindel &bull; Interactive Engineering
-                </div>
             </div>
         </header>
 
@@ -83,9 +80,6 @@
 
             <section class="cs-grid">
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-microchip"></i> Web Technologies Used
-                    </div>
                     <h2 class="cs-card-title">Core Tech Stack</h2>
                     <div class="pcard-tags">
                         <span class="tag">JavaScript (ES6+)</span>
@@ -103,9 +97,6 @@
                 </article>
 
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-align-left"></i> Project Summary
-                    </div>
                     <h2 class="cs-card-title">Overview &amp; Architecture</h2>
                     <div class="cs-summary-body">
                         <p>
@@ -120,6 +111,91 @@
                             <span class="pcard-link-text"><i class="fa-solid fa-play"></i> Launch Survival Quiz</span>
                             <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
                         </a>
+                    </div>
+                </article>
+
+                <article class="cs-card cs-card-full">
+                    <h2 class="cs-card-title">How the Technologies Work Together &amp; Key Code</h2>
+                    <div class="cs-deep-grid">
+                        <div class="cs-deep-flow">
+                            <p class="cs-deep-intro">
+                                Survival Quiz combines a deterministic React narrative state machine with a zero-asset Web Audio DSP synthesizer and pure CSS CRT overlays. Every player decision updates survival metrics, transitions the terminal view, and triggers real-time synthesized sound effects directly from the browser's audio graph.
+                            </p>
+                            <ol class="cs-flow-list">
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">01</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Directed-Graph State Drives Every Scenario</strong>
+                                        React state tracks the active node, accumulated survival score, and branch history so each dilemma choice deterministically routes to custom consequences and endings.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">02</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>432Hz Harmonic Triad Builds Ambient Tension</strong>
+                                        <code>FocusToneGenerator</code> stacks triangle and sine oscillators (108Hz, 216Hz, 432Hz) through a ramped master gain node to create click-free fade-ins and smooth atmospheric soundscapes.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">03</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Procedural 8-Bit Sound Cues React to Outcomes</strong>
+                                        Dedicated oscillator envelopes synthesize page flips, selection blips, failure buzzers, glitch bursts, and victory fanfares on demand before automatically closing their audio contexts to avoid memory leaks.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">04</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>CSS Grid &amp; CRT Shaders Frame the Terminal</strong>
+                                        Pointer-events-none scanlines, phosphor glows, and responsive CSS Grid layouts deliver tactile retro-computer presentation without blocking keyboard or tap input.
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div class="cs-code-panel">
+                            <div class="cs-code-block">
+                                <div class="cs-code-header">
+                                    <span class="cs-code-file"><i class="fa-solid fa-code"></i> survival-quiz/App.js</span>
+                                    <span class="cs-code-lang">Web Audio API &bull; Harmonic Drone DSP</span>
+                                </div>
+                                <pre class="cs-code-pre"><code><span class="tok-cm">// Zero-asset Web Audio 432Hz harmonic triad with click-free gain ramp</span>
+<span class="tok-kw">class</span> <span class="tok-type">FocusToneGenerator</span> {
+  <span class="tok-fn">start</span>() {
+    <span class="tok-kw">if</span> (<span class="tok-kw">this</span>.isPlaying) <span class="tok-kw">return</span>;
+    <span class="tok-kw">const</span> AudioCtx = window.AudioContext || window.webkitAudioContext;
+    <span class="tok-kw">this</span>.ctx = <span class="tok-kw">new</span> <span class="tok-type">AudioCtx</span>();
+
+    <span class="tok-kw">this</span>.masterGain = <span class="tok-kw">this</span>.ctx.<span class="tok-fn">createGain</span>();
+    <span class="tok-kw">this</span>.masterGain.gain.<span class="tok-fn">setValueAtTime</span>(<span class="tok-num">0.001</span>, <span class="tok-kw">this</span>.ctx.currentTime);
+    <span class="tok-kw">this</span>.masterGain.gain.<span class="tok-fn">linearRampToValueAtTime</span>(<span class="tok-num">0.22</span>, <span class="tok-kw">this</span>.ctx.currentTime + <span class="tok-num">0.5</span>);
+    <span class="tok-kw">this</span>.masterGain.<span class="tok-fn">connect</span>(<span class="tok-kw">this</span>.ctx.destination);
+
+    <span class="tok-kw">const</span> harmonics = [
+      { freq: <span class="tok-num">108</span>, gainVal: <span class="tok-num">0.35</span>, type: <span class="tok-str">'triangle'</span> },
+      { freq: <span class="tok-num">216</span>, gainVal: <span class="tok-num">0.25</span>, type: <span class="tok-str">'sine'</span> },
+      { freq: <span class="tok-num">432</span>, gainVal: <span class="tok-num">0.18</span>, type: <span class="tok-str">'sine'</span> }
+    ];
+
+    <span class="tok-kw">this</span>.oscillators = harmonics.<span class="tok-fn">map</span>(({ freq, gainVal, type }) =&gt; {
+      <span class="tok-kw">const</span> osc = <span class="tok-kw">this</span>.ctx.<span class="tok-fn">createOscillator</span>();
+      <span class="tok-kw">const</span> gain = <span class="tok-kw">this</span>.ctx.<span class="tok-fn">createGain</span>();
+      osc.type = type;
+      osc.frequency.<span class="tok-fn">setValueAtTime</span>(freq, <span class="tok-kw">this</span>.ctx.currentTime);
+      gain.gain.<span class="tok-fn">setValueAtTime</span>(gainVal, <span class="tok-kw">this</span>.ctx.currentTime);
+      osc.<span class="tok-fn">connect</span>(gain);
+      gain.<span class="tok-fn">connect</span>(<span class="tok-kw">this</span>.masterGain);
+      osc.<span class="tok-fn">start</span>();
+      <span class="tok-kw">return</span> osc;
+    });
+    <span class="tok-kw">this</span>.isPlaying = <span class="tok-kw">true</span>;
+  }
+}</code></pre>
+                            </div>
+                            <p class="cs-code-caption">
+                                Ramping <code>masterGain</code> linearly from <code>0.001</code> to <code>0.22</code> over half a second prevents speaker pops when toggling the ambient drone while layering three oscillators with zero MP3 payloads.
+                            </p>
+                        </div>
                     </div>
                 </article>
             </section>

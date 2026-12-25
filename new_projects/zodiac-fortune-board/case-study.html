@@ -42,7 +42,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="../case-study-branded.css?v=20261224" />
+    <link rel="stylesheet" href="../case-study-branded.css?v=20261225" />
 </head>
 
 <body>
@@ -67,9 +67,6 @@
                 <div class="header-sub-title">
                     <i class="fa-solid fa-hand"></i> Case Study // Computer Vision &amp; WASM
                 </div>
-                <div class="header-tech-badge">
-                    Zach Heindel &bull; Interactive Engineering
-                </div>
             </div>
         </header>
 
@@ -83,9 +80,6 @@
 
             <section class="cs-grid">
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-microchip"></i> Web Technologies Used
-                    </div>
                     <h2 class="cs-card-title">Core Tech Stack</h2>
                     <div class="pcard-tags">
                         <span class="tag">React 18</span>
@@ -104,9 +98,6 @@
                 </article>
 
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-align-left"></i> Project Summary
-                    </div>
                     <h2 class="cs-card-title">Overview &amp; Architecture</h2>
                     <div class="cs-summary-body">
                         <p>
@@ -121,6 +112,79 @@
                             <span class="pcard-link-text"><i class="fa-solid fa-play"></i> Launch Zodiac Compass</span>
                             <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
                         </a>
+                    </div>
+                </article>
+
+                <article class="cs-card cs-card-full">
+                    <h2 class="cs-card-title">How the Technologies Work Together &amp; Key Code</h2>
+                    <div class="cs-deep-grid">
+                        <div class="cs-deep-flow">
+                            <p class="cs-deep-intro">
+                                Zodiac Compass pipelines live WebRTC webcam video straight into MediaPipe's WebAssembly vision runtime, translating raw 21-point 3D hand landmarks into debounced celestial gestures that steer the SVG/CSS 3D astrolabe and trigger procedural Web Audio synthesis.
+                            </p>
+                            <ol class="cs-flow-list">
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">01</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>WebRTC Stream Feeds MediaPipe WASM</strong>
+                                        <code>FilesetResolver</code> loads the HandLandmarker float16 model with an automatic GPU-to-CPU fallback so camera frames stay 100% private on-device.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">02</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>30 FPS Throttled Landmark Inference</strong>
+                                        A monotonic-timestamp loop caps ML inference at ~32ms intervals, freeing main-thread budget for smooth 60 FPS WebGL particles and CSS 3D compass rotation.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">03</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Scale-Invariant Pose Classification &amp; Debouncing</strong>
+                                        Comparing fingertip-to-wrist and fingertip-to-MCP ratios classifies five distinct hand poses regardless of camera distance, then requires consecutive frame agreement to block jitter.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">04</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>React State Triggers Astrolabe &amp; Audio Cues</strong>
+                                        Once a pose stabilizes, React advances the divination stage (sign focus, horoscope, tarot, runes, or fate die) while Web Audio oscillators synthesize harmonic confirmation chimes.
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div class="cs-code-panel">
+                            <div class="cs-code-block">
+                                <div class="cs-code-header">
+                                    <span class="cs-code-file"><i class="fa-solid fa-code"></i> src/hooks/useHandTracking.js</span>
+                                    <span class="cs-code-lang">MediaPipe WASM &bull; Gesture Classifier</span>
+                                </div>
+                                <pre class="cs-code-pre"><code><span class="tok-cm">// Scale-invariant 3D finger extension test across 21 MediaPipe landmarks</span>
+<span class="tok-kw">const</span> <span class="tok-fn">classifyGesture</span> = (landmarks) =&gt; {
+  <span class="tok-kw">const</span> wrist = landmarks[<span class="tok-num">0</span>];
+  <span class="tok-kw">const</span> <span class="tok-fn">isFingerExtended</span> = (tip, pip, mcp) =&gt; (
+    <span class="tok-fn">dist</span>(tip, wrist) &gt; <span class="tok-fn">dist</span>(pip, wrist) * <span class="tok-num">1.05</span> &amp;&amp;
+    <span class="tok-fn">dist</span>(tip, mcp)   &gt; <span class="tok-fn">dist</span>(pip, mcp)   * <span class="tok-num">1.08</span>
+  );
+
+  <span class="tok-kw">const</span> idx   = <span class="tok-fn">isFingerExtended</span>(landmarks[<span class="tok-num">8</span>],  landmarks[<span class="tok-num">6</span>],  landmarks[<span class="tok-num">5</span>]);
+  <span class="tok-kw">const</span> mid   = <span class="tok-fn">isFingerExtended</span>(landmarks[<span class="tok-num">12</span>], landmarks[<span class="tok-num">10</span>], landmarks[<span class="tok-num">9</span>]);
+  <span class="tok-kw">const</span> ring  = <span class="tok-fn">isFingerExtended</span>(landmarks[<span class="tok-num">16</span>], landmarks[<span class="tok-num">14</span>], landmarks[<span class="tok-num">13</span>]);
+  <span class="tok-kw">const</span> pinky = <span class="tok-fn">isFingerExtended</span>(landmarks[<span class="tok-num">20</span>], landmarks[<span class="tok-num">18</span>], landmarks[<span class="tok-num">17</span>]);
+
+  <span class="tok-kw">if</span> (!idx &amp;&amp; !mid &amp;&amp; !ring &amp;&amp; !pinky) <span class="tok-kw">return</span> { spell: <span class="tok-str">'FIST'</span> };
+  <span class="tok-kw">if</span> ( idx &amp;&amp; !mid &amp;&amp; !ring &amp;&amp; !pinky) <span class="tok-kw">return</span> { spell: <span class="tok-str">'POINTING'</span> };
+  <span class="tok-kw">if</span> ( idx &amp;&amp;  mid &amp;&amp; !ring &amp;&amp; !pinky) <span class="tok-kw">return</span> { spell: <span class="tok-str">'PEACE'</span> };
+  <span class="tok-kw">if</span> ( idx &amp;&amp; !mid &amp;&amp; !ring &amp;&amp;  pinky) <span class="tok-kw">return</span> { spell: <span class="tok-str">'HORNS'</span> };
+  <span class="tok-kw">if</span> ( idx &amp;&amp;  mid &amp;&amp;  ring &amp;&amp;  pinky) <span class="tok-kw">return</span> { spell: <span class="tok-str">'OPEN_PALM'</span> };
+  <span class="tok-kw">return</span> { spell: <span class="tok-str">'CHANNELING'</span> };
+};</code></pre>
+                            </div>
+                            <p class="cs-code-caption">
+                                Using relative Euclidean joint ratios instead of raw pixel thresholds ensures gestures register identically whether a user sits close to or far from their webcam, with 2-frame debouncing eliminating flicker.
+                            </p>
+                        </div>
                     </div>
                 </article>
             </section>

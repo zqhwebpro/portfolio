@@ -212,16 +212,6 @@ button:focus-visible {
   gap: 8px;
 }
 
-.header-tech-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  color: var(--text-dim);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 4px 10px;
-  border-radius: 4px;
-}
-
 /* ─── CASE STUDY HERO INTRO ─── */
 .cs-hero {
   margin-bottom: 28px;
@@ -282,23 +272,6 @@ button:focus-visible {
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 22px rgba(245, 166, 35, 0.16);
 }
 
-.pcard-category {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #b45309;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.pcard-category i {
-  color: var(--ember);
-  font-size: 0.76rem;
-}
-
 .cs-card-title {
   font-family: 'Inter', sans-serif;
   font-size: 1.22rem;
@@ -306,7 +279,7 @@ button:focus-visible {
   letter-spacing: -0.015em;
   color: var(--card-text-head);
   line-height: 1.25;
-  margin-top: 8px;
+  margin-top: 0;
   margin-bottom: 14px;
 }
 
@@ -386,7 +359,7 @@ button:focus-visible {
   color: var(--card-text-body);
 }
 
-.cs-card code {
+.cs-card :not(pre) > code {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.84em;
   color: #92400e;
@@ -394,6 +367,164 @@ button:focus-visible {
   border: 1px solid #fde68a;
   padding: 1px 5px;
   border-radius: 4px;
+}
+
+/* ─── FULL-WIDTH DEEP-DIVE ARCHITECTURE & CODE CARD ─── */
+.cs-card-full {
+  grid-column: 1 / -1;
+}
+
+.cs-deep-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.cs-deep-intro {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--card-text-body);
+  margin-bottom: 18px;
+}
+
+.cs-flow-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cs-flow-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.cs-flow-step {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #92400e;
+  background: #fffbe6;
+  border: 1px solid #fde68a;
+  border-radius: 5px;
+  padding: 3px 7px;
+  line-height: 1.2;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cs-flow-copy {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--card-text-body);
+}
+
+.cs-flow-copy strong {
+  display: block;
+  color: var(--card-text-head);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.cs-code-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cs-code-block {
+  background: #0b0d12;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18);
+}
+
+.cs-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #121620;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.cs-code-file {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--amber);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-code-lang {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.cs-code-pre {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 166, 35, 0.35) transparent;
+}
+
+.cs-code-pre::-webkit-scrollbar {
+  height: 6px;
+}
+
+.cs-code-pre::-webkit-scrollbar-thumb {
+  background: rgba(245, 166, 35, 0.35);
+  border-radius: 4px;
+}
+
+.cs-code-pre code {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.77rem;
+  line-height: 1.62;
+  color: #e2e8f0;
+  white-space: pre;
+}
+
+.tok-kw { color: #ff8f40; }
+.tok-fn { color: #7dd3fc; }
+.tok-str { color: #86efac; }
+.tok-num { color: #fcd34d; }
+.tok-type { color: #c4b5fd; }
+.tok-cm { color: #64748b; font-style: italic; }
+
+.cs-code-caption {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+@media (max-width: 980px) {
+  .cs-deep-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
 }
 
 /* Card Footer CTA (Identical to /new_projects/index.html .pcard-footer) */

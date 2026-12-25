@@ -42,7 +42,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="../case-study-branded.css?v=20261224" />
+    <link rel="stylesheet" href="../case-study-branded.css?v=20261225" />
 </head>
 
 <body>
@@ -67,9 +67,6 @@
                 <div class="header-sub-title">
                     <i class="fa-solid fa-stopwatch"></i> Case Study // Precision Timers &amp; Web Audio
                 </div>
-                <div class="header-tech-badge">
-                    Zach Heindel &bull; Interactive Engineering
-                </div>
             </div>
         </header>
 
@@ -83,9 +80,6 @@
 
             <section class="cs-grid">
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-microchip"></i> Web Technologies Used
-                    </div>
                     <h2 class="cs-card-title">Core Tech Stack</h2>
                     <div class="pcard-tags">
                         <span class="tag">JavaScript (ES6+)</span>
@@ -104,9 +98,6 @@
                 </article>
 
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-align-left"></i> Project Summary
-                    </div>
                     <h2 class="cs-card-title">Overview &amp; Architecture</h2>
                     <div class="cs-summary-body">
                         <p>
@@ -121,6 +112,87 @@
                             <span class="pcard-link-text"><i class="fa-solid fa-play"></i> Launch Workout Mixer</span>
                             <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
                         </a>
+                    </div>
+                </article>
+
+                <article class="cs-card cs-card-full">
+                    <h2 class="cs-card-title">How the Technologies Work Together &amp; Key Code</h2>
+                    <div class="cs-deep-grid">
+                        <div class="cs-deep-flow">
+                            <p class="cs-deep-intro">
+                                Workout Mixer pairs a client-side ExerciseDB JSON feed with React state hooks, SVG anatomical mapping, and browser <code>localStorage</code> persistence so users can filter training styles, lock favorite muscle stations, and save complete serialized circuit decks without a backend server.
+                            </p>
+                            <ol class="cs-flow-list">
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">01</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Async ExerciseDB Fetch Hydrates the Filter Pool</strong>
+                                        On mount, <code>fetch()</code> loads the exercise catalog into memory once, making all subsequent style filters, muscle switches, and shuffles instantaneous with zero extra network calls.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">02</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Lock-Aware Deck Shuffling Preserves Anchors</strong>
+                                        <code>generateNewWorkoutSession()</code> iterates each muscle group, skips any group flagged in <code>lockedMuscles</code>, and falls back to the full dataset if a narrow style filter returns zero matches.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">03</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>SVG Anatomy &amp; Motion Feeds Stay Synchronized</strong>
+                                        Each active card resolves its primary target muscle into highlighted inline SVG vector paths alongside looping exercise frame intervals and embedded YouTube form guides.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">04</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Serialized Routine Persistence in LocalStorage</strong>
+                                        Saved routines deep-clone the active multi-group deck with a generated 6-digit serial ID and sync automatically to <code>localStorage</code> via a guarded <code>useEffect</code> hook.
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div class="cs-code-panel">
+                            <div class="cs-code-block">
+                                <div class="cs-code-header">
+                                    <span class="cs-code-file"><i class="fa-solid fa-code"></i> workout-mixer/App.js</span>
+                                    <span class="cs-code-lang">React Deck Engine &bull; Lock-Aware Shuffle</span>
+                                </div>
+                                <pre class="cs-code-pre"><code><span class="tok-cm">// Lock-aware routine deck generator with graceful category fallback</span>
+<span class="tok-kw">const</span> <span class="tok-fn">generateNewWorkoutSession</span> = (dataset, styleFilter = <span class="tok-str">'all'</span>) =&gt; {
+  <span class="tok-kw">if</span> (!dataset || dataset.length === <span class="tok-num">0</span>) <span class="tok-kw">return</span>;
+
+  <span class="tok-kw">const</span> newDeck = { ...routineDeck };
+  <span class="tok-kw">const</span> newIndices = { ...groupIndices };
+  <span class="tok-kw">const</span> pool = dataset.<span class="tok-fn">filter</span>(ex =&gt; <span class="tok-fn">isExerciseInCategory</span>(ex, styleFilter));
+
+  MUSCLE_GROUPS.<span class="tok-fn">forEach</span>(group =&gt; {
+    <span class="tok-kw">if</span> (lockedMuscles[group.id] &amp;&amp; routineDeck[group.id]?.length &gt; <span class="tok-num">0</span>) {
+      <span class="tok-kw">return</span>; <span class="tok-cm">// Preserve user-locked station across shuffles</span>
+    }
+
+    <span class="tok-kw">let</span> matches = group.id === <span class="tok-str">'all'</span>
+      ? (pool.length &gt; <span class="tok-num">0</span> ? pool : dataset)
+      : pool.<span class="tok-fn">filter</span>(ex =&gt; <span class="tok-fn">isExerciseInMuscleGroup</span>(ex, group.id));
+
+    <span class="tok-kw">if</span> (matches.length === <span class="tok-num">0</span>) {
+      matches = dataset.<span class="tok-fn">filter</span>(ex =&gt; <span class="tok-fn">isExerciseInMuscleGroup</span>(ex, group.id));
+    }
+
+    newDeck[group.id] = [...matches].<span class="tok-fn">sort</span>(() =&gt; <span class="tok-num">0.5</span> - Math.<span class="tok-fn">random</span>()).<span class="tok-fn">slice</span>(<span class="tok-num">0</span>, <span class="tok-num">8</span>);
+    newIndices[group.id] = <span class="tok-num">0</span>;
+  });
+
+  <span class="tok-fn">setRoutineDeck</span>(newDeck);
+  <span class="tok-fn">setGroupIndices</span>(newIndices);
+};</code></pre>
+                            </div>
+                            <p class="cs-code-caption">
+                                Respecting per-muscle lock flags while falling back to the broader dataset guarantees every station in a shuffled routine always has a populated 8-exercise carousel ready to cycle.
+                            </p>
+                        </div>
                     </div>
                 </article>
             </section>

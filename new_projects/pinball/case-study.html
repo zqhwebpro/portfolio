@@ -42,7 +42,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="../case-study-branded.css?v=20261224" />
+    <link rel="stylesheet" href="../case-study-branded.css?v=20261225" />
 </head>
 
 <body>
@@ -67,9 +67,6 @@
                 <div class="header-sub-title">
                     <i class="fa-solid fa-atom"></i> Case Study // 2D Physics &amp; Vector Math
                 </div>
-                <div class="header-tech-badge">
-                    Zach Heindel &bull; Interactive Engineering
-                </div>
             </div>
         </header>
 
@@ -83,9 +80,6 @@
 
             <section class="cs-grid">
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-microchip"></i> Web Technologies Used
-                    </div>
                     <h2 class="cs-card-title">Core Tech Stack</h2>
                     <div class="pcard-tags">
                         <span class="tag">React 18</span>
@@ -104,9 +98,6 @@
                 </article>
 
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-align-left"></i> Project Summary
-                    </div>
                     <h2 class="cs-card-title">Overview &amp; Architecture</h2>
                     <div class="cs-summary-body">
                         <p>
@@ -121,6 +112,89 @@
                             <span class="pcard-link-text"><i class="fa-solid fa-play"></i> Play React Pixel Pinball</span>
                             <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
                         </a>
+                    </div>
+                </article>
+
+                <article class="cs-card cs-card-full">
+                    <h2 class="cs-card-title">How the Technologies Work Together &amp; Key Code</h2>
+                    <div class="cs-deep-grid">
+                        <div class="cs-deep-flow">
+                            <p class="cs-deep-intro">
+                                React Pixel Pinball keeps React strictly in charge of the scoreboard HUD and game lifecycle, while a dedicated Canvas 2D <code>requestAnimationFrame</code> engine runs custom 4x sub-stepped vector physics and keyboard input polling at a locked frame rate.
+                            </p>
+                            <ol class="cs-flow-list">
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">01</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Ref-Backed Input State Eliminates Key Lag</strong>
+                                        Flipper and plunger key listeners write directly to <code>inputsRef.current</code> instead of calling <code>setState</code>, guaranteeing instant paddle actuation inside the physics tick.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">02</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>4x Sub-Stepped Euler Integration Prevents Tunneling</strong>
+                                        Each rendered frame slices gravity and velocity into four micro-steps so a high-velocity ball never skips past thin walls, lane dividers, or moving flippers.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">03</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Point-to-Segment Projection Resolves Flippers</strong>
+                                        Projecting the ball center onto each rotating flipper's line segment computes exact contact distance and applies upward impulse torque when the paddle is actively swinging.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">04</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Collision Events Bridge Back to React &amp; Audio</strong>
+                                        Bumper impacts compute reflection angles via <code>Math.atan2</code>, emit score increments to React's HUD, and fire synthesized mechanical sound cues without interrupting canvas rendering.
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div class="cs-code-panel">
+                            <div class="cs-code-block">
+                                <div class="cs-code-header">
+                                    <span class="cs-code-file"><i class="fa-solid fa-code"></i> pinball/App.js</span>
+                                    <span class="cs-code-lang">Sub-Stepped Physics &bull; Line Projection</span>
+                                </div>
+                                <pre class="cs-code-pre"><code><span class="tok-cm">// 4x sub-stepped integration + line-segment flipper collision</span>
+<span class="tok-kw">const</span> steps = <span class="tok-num">4</span>;
+<span class="tok-kw">for</span> (<span class="tok-kw">let</span> step = <span class="tok-num">0</span>; step &lt; steps; step++) {
+  ball.vy += <span class="tok-num">0.28</span> / steps;
+  ball.x  += (ball.vx * <span class="tok-num">0.9</span>) / steps;
+  ball.y  += (ball.vy * <span class="tok-num">0.9</span>) / steps;
+
+  bumpers.<span class="tok-fn">forEach</span>((b) =&gt; {
+    <span class="tok-kw">const</span> dx = ball.x - b.x, dy = ball.y - b.y;
+    <span class="tok-kw">if</span> (Math.<span class="tok-fn">hypot</span>(dx, dy) &lt; ball.radius + b.r) {
+      <span class="tok-kw">const</span> angle = Math.<span class="tok-fn">atan2</span>(dy, dx);
+      ball.vx = Math.<span class="tok-fn">cos</span>(angle) * <span class="tok-num">5.5</span>;
+      ball.vy = Math.<span class="tok-fn">sin</span>(angle) * <span class="tok-num">5.5</span>;
+      <span class="tok-fn">setScore</span>((prev) =&gt; prev + b.score);
+    }
+  });
+
+  <span class="tok-kw">const</span> <span class="tok-fn">checkFlipper</span> = (f, isLeft) =&gt; {
+    <span class="tok-kw">const</span> fx = Math.<span class="tok-fn">cos</span>(f.angle) * f.length;
+    <span class="tok-kw">const</span> fy = Math.<span class="tok-fn">sin</span>(f.angle) * f.length;
+    <span class="tok-kw">const</span> t = Math.<span class="tok-fn">max</span>(<span class="tok-num">0</span>, Math.<span class="tok-fn">min</span>(<span class="tok-num">1</span>,
+      ((ball.x - f.x) * fx + (ball.y - f.y) * fy) / (fx * fx + fy * fy)
+    ));
+    <span class="tok-kw">const</span> dist = Math.<span class="tok-fn">hypot</span>(ball.x - (f.x + t * fx), ball.y - (f.y + t * fy));
+    <span class="tok-kw">if</span> (dist &lt; ball.radius + f.baseRadius) {
+      <span class="tok-kw">const</span> active = isLeft ? inputsRef.current.leftFlipper : inputsRef.current.rightFlipper;
+      <span class="tok-kw">if</span> (active) { ball.vy = -<span class="tok-num">14.0</span>; ball.vx = isLeft ? <span class="tok-num">4.0</span> : -<span class="tok-num">4.0</span>; }
+    }
+  };
+}</code></pre>
+                            </div>
+                            <p class="cs-code-caption">
+                                Clamping the scalar projection parameter <code>t</code> between <code>0</code> and <code>1</code> finds the exact closest point along each rotating flipper arm, yielding reliable hits without an external physics engine.
+                            </p>
+                        </div>
                     </div>
                 </article>
             </section>

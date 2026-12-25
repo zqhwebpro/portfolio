@@ -42,7 +42,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="../case-study-branded.css?v=20261224" />
+    <link rel="stylesheet" href="../case-study-branded.css?v=20261225" />
 </head>
 
 <body>
@@ -67,9 +67,6 @@
                 <div class="header-sub-title">
                     <i class="fa-solid fa-server"></i> Case Study // ASP.NET Core &amp; C#
                 </div>
-                <div class="header-tech-badge">
-                    Zach Heindel &bull; Interactive Engineering
-                </div>
             </div>
         </header>
 
@@ -83,9 +80,6 @@
 
             <section class="cs-grid">
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-microchip"></i> Web Technologies Used
-                    </div>
                     <h2 class="cs-card-title">Core Tech Stack</h2>
                     <div class="pcard-tags">
                         <span class="tag">ASP.NET Core</span>
@@ -104,9 +98,6 @@
                 </article>
 
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-align-left"></i> Project Summary
-                    </div>
                     <h2 class="cs-card-title">Overview &amp; Architecture</h2>
                     <div class="cs-summary-body">
                         <p>
@@ -121,6 +112,88 @@
                             <span class="pcard-link-text"><i class="fa-solid fa-play"></i> Launch Wacky Things Store</span>
                             <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
                         </a>
+                    </div>
+                </article>
+
+                <article class="cs-card cs-card-full">
+                    <h2 class="cs-card-title">How the Technologies Work Together &amp; Key Code</h2>
+                    <div class="cs-deep-grid">
+                        <div class="cs-deep-flow">
+                            <p class="cs-deep-intro">
+                                The Wacky Things Store splits its C# solution into a clean <code>MischiefStore.Domain</code> class library and a <code>MischiefStore.WebUI</code> MVC presentation layer. Dependency injection, LINQ pagination, binary image streaming, and custom model binding wire the storefront together cleanly.
+                            </p>
+                            <ol class="cs-flow-list">
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">01</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Ninject DI Decouples Controllers from EF Core</strong>
+                                        <code>ProductController</code> depends only on <code>IProductRepository</code>, allowing Entity Framework's <code>EFProductRepository</code> to be swapped for mocks during unit testing.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">02</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>LINQ Queries Drive Category Filtering &amp; Paging</strong>
+                                        <code>List(category, page)</code> composes deferred <code>Where</code>, <code>OrderBy</code>, <code>Skip</code>, and <code>Take</code> queries into a strongly typed <code>ProductsListViewModel</code> alongside <code>PagingInfo</code> metadata.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">03</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Domain Cart Entity &amp; Custom Model Binder</strong>
+                                        A dedicated <code>CartModelBinder</code> hydrates the session's <code>Cart</code> automatically for controller actions, keeping quantity aggregation and subtotal math inside the domain entity.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">04</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Database Binary Image Streaming &amp; Order Processing</strong>
+                                        <code>GetImage(productID)</code> streams stored product blobs with MIME headers directly from SQL, while <code>IOrderProcessor</code> handles checkout confirmation workflows.
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div class="cs-code-panel">
+                            <div class="cs-code-block">
+                                <div class="cs-code-header">
+                                    <span class="cs-code-file"><i class="fa-solid fa-code"></i> MischiefStore.WebUI/Controllers/ProductController.cs</span>
+                                    <span class="cs-code-lang">C# MVC &bull; DI &amp; LINQ Pagination</span>
+                                </div>
+                                <pre class="cs-code-pre"><code><span class="tok-kw">public class</span> <span class="tok-type">ProductController</span> : <span class="tok-type">Controller</span>
+{
+    <span class="tok-kw">private readonly</span> <span class="tok-type">IProductRepository</span> repository;
+    <span class="tok-kw">public int</span> PageSize = <span class="tok-num">4</span>;
+
+    <span class="tok-kw">public</span> <span class="tok-fn">ProductController</span>(<span class="tok-type">IProductRepository</span> productRepository)
+        =&gt; <span class="tok-kw">this</span>.repository = productRepository;
+
+    <span class="tok-kw">public</span> <span class="tok-type">ViewResult</span> <span class="tok-fn">List</span>(<span class="tok-kw">string</span> category, <span class="tok-kw">int</span> page = <span class="tok-num">1</span>)
+    {
+        <span class="tok-kw">var</span> filtered = repository.Products
+            .<span class="tok-fn">Where</span>(p =&gt; category == <span class="tok-kw">null</span> || p.Category == category);
+
+        <span class="tok-kw">var</span> model = <span class="tok-kw">new</span> <span class="tok-type">ProductsListViewModel</span>
+        {
+            Products = filtered.<span class="tok-fn">OrderBy</span>(p =&gt; p.ProductID)
+                .<span class="tok-fn">Skip</span>((page - <span class="tok-num">1</span>) * PageSize)
+                .<span class="tok-fn">Take</span>(PageSize),
+            PagingInfo = <span class="tok-kw">new</span> <span class="tok-type">PagingInfo</span>
+            {
+                CurrentPage = page,
+                ItemsPerPage = PageSize,
+                TotalItems = filtered.<span class="tok-fn">Count</span>()
+            },
+            CurrentCategory = category
+        };
+        <span class="tok-kw">return</span> <span class="tok-fn">View</span>(model);
+    }
+}</code></pre>
+                            </div>
+                            <p class="cs-code-caption">
+                                Constructor injection of <code>IProductRepository</code> paired with strongly typed view models keeps database querying, pagination counts, and Razor rendering cleanly separated.
+                            </p>
+                        </div>
                     </div>
                 </article>
             </section>

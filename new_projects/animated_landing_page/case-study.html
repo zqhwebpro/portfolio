@@ -42,7 +42,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="../case-study-branded.css?v=20261224" />
+    <link rel="stylesheet" href="../case-study-branded.css?v=20261225" />
 </head>
 
 <body>
@@ -67,9 +67,6 @@
                 <div class="header-sub-title">
                     <i class="fa-solid fa-compass-drafting"></i> Case Study // Motion Engineering &amp; 3D CSS
                 </div>
-                <div class="header-tech-badge">
-                    Zach Heindel &bull; Interactive Engineering
-                </div>
             </div>
         </header>
 
@@ -83,9 +80,6 @@
 
             <section class="cs-grid">
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-microchip"></i> Web Technologies Used
-                    </div>
                     <h2 class="cs-card-title">Core Tech Stack</h2>
                     <div class="pcard-tags">
                         <span class="tag">Vanilla JS</span>
@@ -103,9 +97,6 @@
                 </article>
 
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-align-left"></i> Project Summary
-                    </div>
                     <h2 class="cs-card-title">Overview &amp; Architecture</h2>
                     <div class="cs-summary-body">
                         <p>
@@ -120,6 +111,85 @@
                             <span class="pcard-link-text"><i class="fa-solid fa-play"></i> Launch Motion Showcase</span>
                             <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
                         </a>
+                    </div>
+                </article>
+
+                <article class="cs-card cs-card-full">
+                    <h2 class="cs-card-title">How the Technologies Work Together &amp; Key Code</h2>
+                    <div class="cs-deep-grid">
+                        <div class="cs-deep-flow">
+                            <p class="cs-deep-intro">
+                                Rather than scattering separate scroll listeners, pointer handlers, and canvas timers across components, Motion Landing Page unifies scroll damping, 3D CSS card perspective, solar day/night transitions, and batched Canvas 2D starfield drawing inside one GPU-friendly frame loop.
+                            </p>
+                            <ol class="cs-flow-list">
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">01</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Passive Listeners Feed Lerp Physics</strong>
+                                        Passive <code>mousemove</code> and scroll reads update ref targets, which smoothly interpolate via exponential damping (<code>0.12</code> scroll, <code>0.06</code> pointer) to eliminate trackpad and touch hitching.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">02</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Viewport Culling Protects Frame Budget</strong>
+                                        Hero 3D card rotations and floating planet transforms skip DOM writes once scrolled out of view, while the rising sun element stays hidden until scroll progress crosses <code>18%</code>.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">03</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Single-Path Batched Canvas Starfield</strong>
+                                        Three parallax star layers (deep, mid, near) each issue a single <code>ctx.beginPath()</code> and <code>ctx.fill()</code> per depth plane, dramatically cutting Canvas 2D draw overhead for 60/120Hz screens.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">04</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Scroll Thresholds Orchestrate Theme &amp; Reveals</strong>
+                                        Crossing <code>82%</code> scroll progress toggles CSS custom-property day/night styling in tandem with an <code>IntersectionObserver</code> that triggers staggered section entrances and metric count-ups.
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div class="cs-code-panel">
+                            <div class="cs-code-block">
+                                <div class="cs-code-header">
+                                    <span class="cs-code-file"><i class="fa-solid fa-code"></i> animated_landing_page/App.js</span>
+                                    <span class="cs-code-lang">Unified RAF &bull; Batched Canvas 2D</span>
+                                </div>
+                                <pre class="cs-code-pre"><code><span class="tok-cm">// Unified scroll/mouse interpolation + single-path starfield layers</span>
+currentScrollRef.current += (window.scrollY - currentScrollRef.current) * <span class="tok-num">0.12</span>;
+mouseRef.current.x += (targetMouseRef.current.x - mouseRef.current.x) * <span class="tok-num">0.06</span>;
+mouseRef.current.y += (targetMouseRef.current.y - mouseRef.current.y) * <span class="tok-num">0.06</span>;
+
+<span class="tok-kw">if</span> (current &lt; winH * <span class="tok-num">1.3</span> &amp;&amp; heroCardRef.current &amp;&amp; !isTouchDevice) {
+  heroCardRef.current.style.transform =
+    <span class="tok-str">`rotateY(${mx * 0.018}deg) rotateX(${-my * 0.018}deg)`</span>;
+}
+
+<span class="tok-kw">const</span> <span class="tok-fn">drawBatchLayer</span> = (stars, mxMult, myMult, syMult, baseAlpha) =&gt; {
+  ctx.<span class="tok-fn">save</span>();
+  ctx.<span class="tok-fn">translate</span>(mx * mxMult, my * myMult);
+  ctx.globalAlpha = baseAlpha;
+  ctx.fillStyle = isLightActive ? <span class="tok-str">'#3c2a1e'</span> : <span class="tok-str">'#ffffff'</span>;
+  ctx.<span class="tok-fn">beginPath</span>();
+  <span class="tok-kw">for</span> (<span class="tok-kw">let</span> i = <span class="tok-num">0</span>; i &lt; stars.length; i++) {
+    <span class="tok-kw">const</span> s = stars[i];
+    <span class="tok-kw">const</span> y = ((s.y - current * syMult) % height + height) % height;
+    <span class="tok-kw">const</span> r = s.size * (<span class="tok-num">0.8</span> + <span class="tok-num">0.35</span> * Math.<span class="tok-fn">sin</span>(time * s.pulseSpeed + s.phase));
+    ctx.<span class="tok-fn">moveTo</span>(s.x + r, y);
+    ctx.<span class="tok-fn">arc</span>(s.x, y, r, <span class="tok-num">0</span>, Math.PI * <span class="tok-num">2</span>);
+  }
+  ctx.<span class="tok-fn">fill</span>();
+  ctx.<span class="tok-fn">restore</span>();
+};</code></pre>
+                            </div>
+                            <p class="cs-code-caption">
+                                Batching every star in a parallax depth plane into one composite path reduces hundreds of per-star fill calls down to three GPU rasterizations per animation frame.
+                            </p>
+                        </div>
                     </div>
                 </article>
             </section>

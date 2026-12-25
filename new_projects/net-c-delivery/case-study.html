@@ -42,7 +42,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="../case-study-branded.css?v=20261224" />
+    <link rel="stylesheet" href="../case-study-branded.css?v=20261225" />
 </head>
 
 <body>
@@ -67,9 +67,6 @@
                 <div class="header-sub-title">
                     <i class="fa-solid fa-server"></i> Case Study // .NET 9 &amp; Toast POS API
                 </div>
-                <div class="header-tech-badge">
-                    Zach Heindel &bull; Interactive Engineering
-                </div>
             </div>
         </header>
 
@@ -83,9 +80,6 @@
 
             <section class="cs-grid">
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-microchip"></i> Web Technologies Used
-                    </div>
                     <h2 class="cs-card-title">Core Tech Stack</h2>
                     <div class="pcard-tags">
                         <span class="tag">.NET 9 / C# 13</span>
@@ -104,9 +98,6 @@
                 </article>
 
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-align-left"></i> Project Summary
-                    </div>
                     <h2 class="cs-card-title">Overview &amp; Architecture</h2>
                     <div class="cs-summary-body">
                         <p>
@@ -121,6 +112,84 @@
                             <span class="pcard-link-text"><i class="fa-solid fa-play"></i> Launch Parma Sub &amp; Fry Co.</span>
                             <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
                         </a>
+                    </div>
+                </article>
+
+                <article class="cs-card cs-card-full">
+                    <h2 class="cs-card-title">How the Technologies Work Together &amp; Key Code</h2>
+                    <div class="cs-deep-grid">
+                        <div class="cs-deep-flow">
+                            <p class="cs-deep-intro">
+                                Parma Sub &amp; Fry Co. follows .NET 9 Clean Architecture across three projects—<code>ParmaDelivery.Core</code>, <code>ParmaDelivery.Infrastructure</code>, and <code>ParmaDelivery.WebAPI</code>—connecting RESTful C# controllers to storefront deployment, community event calendars, and direct delivery dispatch APIs.
+                            </p>
+                            <ol class="cs-flow-list">
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">01</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Core Domain Defines Contracts &amp; Entities</strong>
+                                        <code>CommunityEvent</code>, delivery entities, and <code>IEventRepository</code> live inside <code>ParmaDelivery.Core</code> with zero framework dependencies so business rules stay portable and testable.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">02</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>ASP.NET Core 9 Controllers Expose Clean REST Routes</strong>
+                                        <code>EventsController</code> and <code>RestaurantController</code> validate JSON payloads, apply safe defaults, log structured telemetry via <code>ILogger</code>, and return standard HTTP status codes (<code>200</code>, <code>201</code>, <code>400</code>, <code>404</code>).
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">03</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Automated Storefront Provisioning Endpoint</strong>
+                                        <code>POST /api/restaurant/deploy</code> sanitizes business names into URL-safe directory slugs, scaffolds a dedicated storefront folder, and writes an API-wired <code>index.html</code> asynchronously.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">04</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Frontend Consumes Live API &amp; POS Dispatch Flows</strong>
+                                        The customer-facing HTML/CSS/JS storefront calls the Web API endpoints for live event schedules and routes delivery payloads directly to Toast POS / courier integrations without marketplace fees.
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div class="cs-code-panel">
+                            <div class="cs-code-block">
+                                <div class="cs-code-header">
+                                    <span class="cs-code-file"><i class="fa-solid fa-code"></i> ParmaDelivery.WebAPI/Controllers/RestaurantController.cs</span>
+                                    <span class="cs-code-lang">.NET 9 Web API &bull; Async Deploy</span>
+                                </div>
+                                <pre class="cs-code-pre"><code>[<span class="tok-type">ApiController</span>]
+[<span class="tok-type">Route</span>(<span class="tok-str">"api/[controller]"</span>)]
+<span class="tok-kw">public class</span> <span class="tok-type">RestaurantController</span> : <span class="tok-type">ControllerBase</span>
+{
+    [<span class="tok-type">HttpPost</span>(<span class="tok-str">"deploy"</span>)]
+    <span class="tok-kw">public async</span> <span class="tok-type">Task</span>&lt;<span class="tok-type">IActionResult</span>&gt; <span class="tok-fn">Deploy</span>([<span class="tok-type">FromBody</span>] <span class="tok-type">RestaurantDeployRequest</span> request)
+    {
+        <span class="tok-kw">if</span> (<span class="tok-kw">string</span>.<span class="tok-fn">IsNullOrWhiteSpace</span>(request.BusinessName))
+            <span class="tok-kw">return</span> <span class="tok-fn">BadRequest</span>(<span class="tok-kw">new</span> { message = <span class="tok-str">"Business Name is required."</span> });
+
+        <span class="tok-kw">var</span> slug = <span class="tok-fn">MakeDirectorySlug</span>(request.BusinessName);
+        <span class="tok-kw">var</span> parentDir = <span class="tok-type">Directory</span>.<span class="tok-fn">GetParent</span>(_env.ContentRootPath)?.FullName ?? _env.ContentRootPath;
+        <span class="tok-kw">var</span> targetDir = <span class="tok-type">Path</span>.<span class="tok-fn">Combine</span>(parentDir, slug);
+
+        <span class="tok-type">Directory</span>.<span class="tok-fn">CreateDirectory</span>(targetDir);
+        <span class="tok-kw">var</span> html = !<span class="tok-kw">string</span>.<span class="tok-fn">IsNullOrWhiteSpace</span>(request.HtmlContent)
+            ? request.HtmlContent
+            : <span class="tok-fn">GenerateDefaultStorefrontHtml</span>(request);
+
+        <span class="tok-kw">var</span> filePath = <span class="tok-type">Path</span>.<span class="tok-fn">Combine</span>(targetDir, <span class="tok-str">"index.html"</span>);
+        <span class="tok-kw">await</span> System.IO.<span class="tok-type">File</span>.<span class="tok-fn">WriteAllTextAsync</span>(filePath, html);
+
+        <span class="tok-kw">return</span> <span class="tok-fn">Ok</span>(<span class="tok-kw">new</span> { success = <span class="tok-kw">true</span>, directory = slug, relativeUrl = <span class="tok-str">$"./{slug}/index.html"</span> });
+    }
+}</code></pre>
+                            </div>
+                            <p class="cs-code-caption">
+                                Combining regex slug sanitization, injected <code>IWebHostEnvironment</code> path resolution, and async file I/O lets the .NET 9 API provision ready-to-dispatch restaurant storefronts on demand.
+                            </p>
+                        </div>
                     </div>
                 </article>
             </section>

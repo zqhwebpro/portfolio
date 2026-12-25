@@ -42,7 +42,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="../case-study-branded.css?v=20261224" />
+    <link rel="stylesheet" href="../case-study-branded.css?v=20261225" />
 </head>
 
 <body>
@@ -67,9 +67,6 @@
                 <div class="header-sub-title">
                     <i class="fa-solid fa-gamepad"></i> Case Study // 3D Canvas &amp; Web Audio
                 </div>
-                <div class="header-tech-badge">
-                    Zach Heindel &bull; Interactive Engineering
-                </div>
             </div>
         </header>
 
@@ -83,9 +80,6 @@
 
             <section class="cs-grid">
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-microchip"></i> Web Technologies Used
-                    </div>
                     <h2 class="cs-card-title">Core Tech Stack</h2>
                     <div class="pcard-tags">
                         <span class="tag">React 18</span>
@@ -104,9 +98,6 @@
                 </article>
 
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-align-left"></i> Project Summary
-                    </div>
                     <h2 class="cs-card-title">Overview &amp; Architecture</h2>
                     <div class="cs-summary-body">
                         <p>
@@ -121,6 +112,88 @@
                             <span class="pcard-link-text"><i class="fa-solid fa-play"></i> Launch Synth Rider</span>
                             <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
                         </a>
+                    </div>
+                </article>
+
+                <article class="cs-card cs-card-full">
+                    <h2 class="cs-card-title">How the Technologies Work Together &amp; Key Code</h2>
+                    <div class="cs-deep-grid">
+                        <div class="cs-deep-flow">
+                            <p class="cs-deep-intro">
+                                Synth Rider separates slow React UI updates from its 60 FPS driving simulation. Physics, Canvas 2D road projection, DOM billboard positioning, Web Audio synthesis, and Wikipedia API buffering all coordinate through mutable React refs inside a single <code>requestAnimationFrame</code> heartbeat.
+                            </p>
+                            <ol class="cs-flow-list">
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">01</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Input &amp; Physics Refs Drive the Frame Loop</strong>
+                                        Keyboard steering velocity, cruise inertia, and odometer distance live in <code>useRef</code> containers so 60 FPS motion never triggers React re-renders.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">02</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Canvas 2D Projects the Highway &amp; Traffic</strong>
+                                        Each frame draws the parallax sky, synthwave sun, perspective grid lines, and F-Zero light-cycles onto a full-viewport canvas using the shared <code>playerXRef</code> and <code>offsetRef</code>.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">03</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Direct GPU DOM Transforms Position Billboards</strong>
+                                        Wikipedia article cards are mounted once by React, then positioned on every frame via <code>cardMapRef</code> using GPU-composited <code>translate3d()</code> and <code>scale()</code> transforms.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">04</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Background API Buffering &amp; Procedural Audio</strong>
+                                        When the live Wikipedia queue dips below 15 articles, an async batch refill runs without pausing frames, while Web Audio oscillators modulate RPM pitch directly from <code>speedRef</code>.
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div class="cs-code-panel">
+                            <div class="cs-code-block">
+                                <div class="cs-code-header">
+                                    <span class="cs-code-file"><i class="fa-solid fa-code"></i> src/components/SynthwaveDrive.jsx</span>
+                                    <span class="cs-code-lang">React Ref Loop &bull; GPU Transform</span>
+                                </div>
+                                <pre class="cs-code-pre"><code><span class="tok-cm">// Direct 60 FPS DOM billboard projection bypassing React reconciliation</span>
+<span class="tok-kw">let</span> closestAheadId = <span class="tok-kw">null</span>;
+<span class="tok-kw">let</span> maxAheadProg = -<span class="tok-num">1</span>;
+
+cardMapRef.current.<span class="tok-fn">forEach</span>((entry, popupId) =&gt; {
+  <span class="tok-kw">const</span> { rootEl, popup } = entry;
+  <span class="tok-kw">const</span> rawProgress = (currentDist - popup.startDist) / <span class="tok-num">36</span>;
+  <span class="tok-kw">if</span> (rawProgress &gt; <span class="tok-num">1.02</span> || rawProgress &lt; <span class="tok-num">0</span>) {
+    <span class="tok-kw">if</span> (rootEl.style.display !== <span class="tok-str">'none'</span>) rootEl.style.display = <span class="tok-str">'none'</span>;
+    <span class="tok-kw">return</span>;
+  }
+
+  <span class="tok-kw">const</span> p = Math.<span class="tok-fn">max</span>(<span class="tok-num">0</span>, Math.<span class="tok-fn">min</span>(<span class="tok-num">1</span>, rawProgress));
+  <span class="tok-kw">const</span> progressY = Math.<span class="tok-fn">pow</span>(p, <span class="tok-num">2.5</span>);
+  <span class="tok-kw">const</span> topPct = <span class="tok-num">52</span> + progressY * <span class="tok-num">45</span>;
+  <span class="tok-kw">const</span> scale = Math.<span class="tok-fn">max</span>(<span class="tok-num">0.01</span>, progressY * <span class="tok-num">3.0</span>);
+  <span class="tok-kw">const</span> lineIndex = popup.number % <span class="tok-num">2</span> === <span class="tok-num">0</span> ? -<span class="tok-num">2</span> : <span class="tok-num">2</span>;
+  <span class="tok-kw">const</span> startX = <span class="tok-num">50</span> - playerXRef.current * <span class="tok-num">4</span> + (lineIndex / <span class="tok-num">26</span>) * <span class="tok-num">5</span>;
+  <span class="tok-kw">const</span> endX   = <span class="tok-num">50</span> - playerXRef.current * <span class="tok-num">40</span> + lineIndex * <span class="tok-num">8</span>;
+
+  rootEl.style.top = <span class="tok-str">`${topPct}%`</span>;
+  rootEl.style.left = <span class="tok-str">`${startX + (endX - startX) * progressY}%`</span>;
+  rootEl.style.transform = <span class="tok-str">`translate3d(-50%, -100%, 0) scale(${scale})`</span>;
+
+  <span class="tok-kw">if</span> (rawProgress &gt; maxAheadProg) {
+    maxAheadProg = rawProgress;
+    closestAheadId = popupId; <span class="tok-cm">// Locks hotkey [F] target</span>
+  }
+});</code></pre>
+                            </div>
+                            <p class="cs-code-caption">
+                                Computing exponential depth projection (<code>p^2.5</code>) and writing directly to each card's GPU transform keeps highway billboards synced to the Canvas 2D road grid while eliminating React virtual DOM overhead.
+                            </p>
+                        </div>
                     </div>
                 </article>
             </section>

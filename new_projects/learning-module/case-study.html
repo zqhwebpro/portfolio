@@ -42,7 +42,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="../case-study-branded.css?v=20261224" />
+    <link rel="stylesheet" href="../case-study-branded.css?v=20261225" />
 </head>
 
 <body>
@@ -67,9 +67,6 @@
                 <div class="header-sub-title">
                     <i class="fa-solid fa-terminal"></i> Case Study // Curriculum &amp; Workbench OS
                 </div>
-                <div class="header-tech-badge">
-                    Zach Heindel &bull; Interactive Engineering
-                </div>
             </div>
         </header>
 
@@ -83,9 +80,6 @@
 
             <section class="cs-grid">
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-microchip"></i> Web Technologies Used
-                    </div>
                     <h2 class="cs-card-title">Core Tech Stack</h2>
                     <div class="pcard-tags">
                         <span class="tag">JavaScript (ES6+)</span>
@@ -104,9 +98,6 @@
                 </article>
 
                 <article class="cs-card">
-                    <div class="pcard-category">
-                        <i class="fa-solid fa-align-left"></i> Project Summary
-                    </div>
                     <h2 class="cs-card-title">Overview &amp; Architecture</h2>
                     <div class="cs-summary-body">
                         <p>
@@ -121,6 +112,87 @@
                             <span class="pcard-link-text"><i class="fa-solid fa-play"></i> Launch Knowledge Matrix OS</span>
                             <span class="pcard-arrow"><i class="fa-solid fa-arrow-right"></i></span>
                         </a>
+                    </div>
+                </article>
+
+                <article class="cs-card cs-card-full">
+                    <h2 class="cs-card-title">How the Technologies Work Together &amp; Key Code</h2>
+                    <div class="cs-deep-grid">
+                        <div class="cs-deep-flow">
+                            <p class="cs-deep-intro">
+                                Engineering Knowledge Matrix OS is driven by a single encapsulated vanilla JavaScript engine (<code>matrix.js</code>) that maps seven engineering tracks into reusable theme tokens, tabbed IDE views, IntersectionObserver scrollspy navigation, and optional Web Audio UI clicks.
+                            </p>
+                            <ol class="cs-flow-list">
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">01</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Unified Token &amp; Curriculum Schema</strong>
+                                        <code>TRACK_THEMES</code> and <code>MODULES_DATA</code> bind color tokens, file extensions, spec prefixes, and progressive outline blocks for all 7 tracks to one renderer&mdash;eliminating duplicate HTML templates.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">02</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>Dual-Mode View Switcher (IDE Tabs vs. Grid)</strong>
+                                        Clicking any IDE tab or track card toggles <code>currentViewMode</code> and re-renders either the 7-track filterable grid or the active multi-module outline panel with smooth scroll anchoring.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">03</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>IntersectionObserver ScrollSpy Syncs Sidebar State</strong>
+                                        As a reader scrolls through sequential curriculum panels, an <code>IntersectionObserver</code> updates the active module indicator in the sticky sidebar without expensive scroll listeners.
+                                    </div>
+                                </li>
+                                <li class="cs-flow-item">
+                                    <span class="cs-flow-step">04</span>
+                                    <div class="cs-flow-copy">
+                                        <strong>OS Chrome, Live Clock &amp; Synthesized Audio</strong>
+                                        Responsive <code>toLocaleString</code> ticks update synchronized menubar clocks every second, while a mute-aware Web Audio click synthesizer gives tactile confirmation on tab switches.
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div class="cs-code-panel">
+                            <div class="cs-code-block">
+                                <div class="cs-code-header">
+                                    <span class="cs-code-file"><i class="fa-solid fa-code"></i> learning-module/matrix.js</span>
+                                    <span class="cs-code-lang">Vanilla JS &bull; ScrollSpy &amp; Track Router</span>
+                                </div>
+                                <pre class="cs-code-pre"><code><span class="tok-cm">// IntersectionObserver scrollspy + global track router in matrix.js</span>
+<span class="tok-kw">let</span> curriculumObserver = <span class="tok-kw">null</span>;
+
+<span class="tok-kw">function</span> <span class="tok-fn">initCurriculumScrollSpy</span>(modules) {
+  <span class="tok-kw">if</span> (curriculumObserver) curriculumObserver.<span class="tok-fn">disconnect</span>();
+  <span class="tok-kw">if</span> (!(<span class="tok-str">'IntersectionObserver'</span> <span class="tok-kw">in</span> window)) <span class="tok-kw">return</span>;
+
+  curriculumObserver = <span class="tok-kw">new</span> <span class="tok-type">IntersectionObserver</span>((entries) =&gt; {
+    entries.<span class="tok-fn">forEach</span>((entry) =&gt; {
+      <span class="tok-kw">if</span> (!entry.isIntersecting) <span class="tok-kw">return</span>;
+      <span class="tok-kw">const</span> match = entry.target.id.<span class="tok-fn">match</span>(<span class="tok-str">/module-panel-(\d+)/</span>);
+      <span class="tok-kw">if</span> (match) <span class="tok-fn">updateActiveSidebarModule</span>(match[<span class="tok-num">1</span>]);
+    });
+  }, { rootMargin: <span class="tok-str">'-20% 0px -60% 0px'</span>, threshold: <span class="tok-num">0.1</span> });
+
+  modules.<span class="tok-fn">forEach</span>((m) =&gt; {
+    <span class="tok-kw">const</span> panel = document.<span class="tok-fn">getElementById</span>(<span class="tok-str">'module-panel-'</span> + m.num);
+    <span class="tok-kw">if</span> (panel) curriculumObserver.<span class="tok-fn">observe</span>(panel);
+  });
+}
+
+window.<span class="tok-fn">openMatrixTrack</span> = <span class="tok-kw">function</span> (trackId) {
+  currentActiveTrackId = trackId;
+  currentViewMode = <span class="tok-str">'tabbed'</span>;
+  <span class="tok-fn">playOsClick</span>(<span class="tok-num">800</span>, <span class="tok-num">0.03</span>);
+  <span class="tok-fn">renderIdeTabs</span>();
+  <span class="tok-fn">renderMainView</span>();
+};</code></pre>
+                            </div>
+                            <p class="cs-code-caption">
+                                Disconnecting and re-binding a single <code>IntersectionObserver</code> whenever tracks switch keeps sidebar highlighting accurate across all seven curricula with minimal memory footprint.
+                            </p>
+                        </div>
                     </div>
                 </article>
             </section>
