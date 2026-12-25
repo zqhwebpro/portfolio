@@ -52,12 +52,12 @@ body {
   pointer-events: none;
 }
 
-/* Dark translucent overlay over video background */
+/* Black overlay over video background */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background: rgba(10, 10, 10, 0.72);
+  background: rgba(0, 0, 0, 0.86);
   z-index: -1;
   pointer-events: none;
 }
