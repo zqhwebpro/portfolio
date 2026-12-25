@@ -230,16 +230,17 @@
             gap: 0.38rem;
             font-family: inherit;
             font-size: 0.62rem;
-            font-weight: 700;
+            font-weight: 600;
             letter-spacing: 0.02em;
             text-transform: none;
             line-height: 1;
-            color: #ffffff;
+            color: var(--amber);
             text-decoration: none;
-            border: 1px solid var(--ember);
+            border: 1px solid rgba(245, 166, 35, 0.18);
             padding: 0.36rem 0.78rem;
-            background: var(--ember);
+            background: rgba(66, 48, 16, 0.92);
             border-radius: 9999px;
+            backdrop-filter: blur(6px);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
             transition: all 0.2s ease-in-out;
             white-space: nowrap;
@@ -261,10 +262,10 @@
 
         .back-btn:hover,
         .btn-zheindel:hover {
-            color: #ffffff;
-            border-color: var(--ember);
-            background: #000000;
-            box-shadow: 0 0 16px rgba(255, 107, 26, 0.35);
+            color: #FFBE55;
+            border-color: rgba(245, 166, 35, 0.45);
+            background: rgba(94, 68, 22, 0.96);
+            box-shadow: 0 0 16px rgba(245, 166, 35, 0.28);
             transform: translateY(-2px);
         }
 
@@ -440,20 +441,21 @@
             width: 84%;
             margin-top: -30px;
             padding: 37px 12px 7px;
-            background: var(--ember);
-            border-left: 1px solid var(--ember);
-            border-right: 1px solid var(--ember);
-            border-bottom: 1px solid var(--ember);
+            background: rgba(66, 48, 16, 0.92);
+            border-left: 1px solid rgba(245, 166, 35, 0.22);
+            border-right: 1px solid rgba(245, 166, 35, 0.22);
+            border-bottom: 1px solid rgba(245, 166, 35, 0.22);
             border-top: none;
             border-radius: 0 0 14px 14px;
             font-family: inherit;
             font-size: 0.62rem;
-            font-weight: 700;
+            font-weight: 600;
             letter-spacing: 0.02em;
             text-transform: none;
             line-height: 1;
-            color: #ffffff;
+            color: var(--amber);
             text-decoration: none;
+            backdrop-filter: blur(6px);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
             transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
             position: relative;
@@ -469,10 +471,10 @@
         /* Slides down when hovering on the case study tab, revealing the tab tucked behind the card */
         .pcard-case-study:hover {
             transform: translateY(14px) !important;
-            background: #000000;
-            border-color: var(--ember);
-            color: #ffffff;
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 107, 26, 0.35);
+            background: rgba(94, 68, 22, 0.96);
+            border-color: rgba(245, 166, 35, 0.45);
+            color: #FFBE55;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), 0 0 16px rgba(245, 166, 35, 0.28);
         }
     </style>
 </head>
